@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28 15:35:12",
+  "generated": "2026-11-28 16:11:48",
   "outflow": {
     "artymiuk": [
       {
@@ -101,6 +101,10 @@
       {
         "count": 1,
         "date": "2026-09-22"
+      },
+      {
+        "count": 2,
+        "date": "2026-11-28"
       }
     ],
     "myrent": [
@@ -655,7 +659,7 @@
         "date": "2026-11-27"
       },
       {
-        "count": 8,
+        "count": 13,
         "date": "2026-11-28"
       }
     ],
@@ -859,7 +863,7 @@
         "date": "2026-10-13"
       },
       {
-        "count": 1,
+        "count": 2,
         "date": "2026-11-28"
       }
     ],
@@ -8797,7 +8801,7 @@
       },
       {
         "added": 0,
-        "count": 3,
+        "count": 1,
         "date": "2026-11-28",
         "median_price": null,
         "promoted_count": 1,
@@ -12992,7 +12996,7 @@
       },
       {
         "added": 3,
-        "count": 136,
+        "count": 128,
         "date": "2026-11-28",
         "median_price": 1850,
         "promoted_count": 103,
@@ -18829,11 +18833,11 @@
         "count": 10,
         "date": "2026-11-28",
         "median_price": null,
-        "promoted_count": 6,
-        "promoted_percentage": 60.0,
+        "promoted_count": 7,
+        "promoted_percentage": 70.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
-        "removed": 1
+        "removed": 2
       }
     ],
     "stylowe_pokoje_ania": [
@@ -26235,11 +26239,11 @@
       },
       {
         "added": 9,
-        "count": 384,
+        "count": 388,
         "date": "2026-11-28",
-        "median_price": 950,
-        "promoted_count": 28,
-        "promoted_percentage": 7.3,
+        "median_price": null,
+        "promoted_count": 31,
+        "promoted_percentage": 8.0,
         "reactivated_count": 5,
         "refreshed_count": 16,
         "removed": 21
