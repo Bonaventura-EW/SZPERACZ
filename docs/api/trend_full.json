@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04 15:51:28",
+  "generated": "2026-12-05 16:19:25",
   "outflow": {
     "artymiuk": [
       {
@@ -1509,7 +1509,7 @@
         "date": "2026-09-27"
       },
       {
-        "count": 31,
+        "count": 30,
         "date": "2026-09-28"
       },
       {
@@ -1621,7 +1621,7 @@
         "date": "2026-10-25"
       },
       {
-        "count": 17,
+        "count": 16,
         "date": "2026-10-26"
       },
       {
@@ -1749,7 +1749,7 @@
         "date": "2026-11-26"
       },
       {
-        "count": 11,
+        "count": 9,
         "date": "2026-11-27"
       },
       {
@@ -1769,12 +1769,16 @@
         "date": "2026-12-02"
       },
       {
-        "count": 16,
+        "count": 14,
         "date": "2026-12-03"
       },
       {
-        "count": 19,
+        "count": 18,
         "date": "2026-12-04"
+      },
+      {
+        "count": 12,
+        "date": "2026-12-05"
       }
     ]
   },
@@ -3783,10 +3787,10 @@
         "removed": 0
       },
       {
-        "added": 1,
+        "added": 0,
         "count": 16,
         "date": "2026-09-05",
-        "median_price": 1290,
+        "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 1,
@@ -4770,6 +4774,17 @@
         "promoted_percentage": 90.9,
         "reactivated_count": 0,
         "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 11,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 10,
+        "promoted_percentage": 90.9,
+        "reactivated_count": 0,
+        "refreshed_count": 5,
         "removed": 0
       }
     ],
@@ -7743,6 +7758,17 @@
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 1,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "mat": [
@@ -8070,8 +8096,8 @@
         "count": 4,
         "date": "2026-09-05",
         "median_price": null,
-        "promoted_count": 1,
-        "promoted_percentage": 25.0,
+        "promoted_count": 2,
+        "promoted_percentage": 50.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
@@ -9048,6 +9074,17 @@
         "added": 0,
         "count": 0,
         "date": "2026-12-04",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 0,
+        "date": "2026-12-05",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0,
@@ -10425,6 +10462,17 @@
         "added": 0,
         "count": 3,
         "date": "2026-12-04",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 3,
+        "date": "2026-12-05",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
@@ -12375,8 +12423,8 @@
         "count": 79,
         "date": "2026-09-05",
         "median_price": null,
-        "promoted_count": 75,
-        "promoted_percentage": 94.9,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 2
@@ -13359,6 +13407,17 @@
         "reactivated_count": 4,
         "refreshed_count": 5,
         "removed": 7
+      },
+      {
+        "added": 0,
+        "count": 79,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 79,
+        "promoted_percentage": 100.0,
+        "reactivated_count": 0,
+        "refreshed_count": 1,
+        "removed": 0
       }
     ],
     "pokojewlublinie": [
@@ -15347,8 +15406,8 @@
         "count": 11,
         "date": "2026-09-05",
         "median_price": null,
-        "promoted_count": 3,
-        "promoted_percentage": 27.3,
+        "promoted_count": 6,
+        "promoted_percentage": 54.5,
         "reactivated_count": 0,
         "refreshed_count": 3,
         "removed": 0
@@ -16330,6 +16389,17 @@
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 1,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 3,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
         "removed": 0
       }
     ],
@@ -18319,8 +18389,8 @@
         "count": 63,
         "date": "2026-09-05",
         "median_price": null,
-        "promoted_count": 63,
-        "promoted_percentage": 100.0,
+        "promoted_count": 7,
+        "promoted_percentage": 11.1,
         "reactivated_count": 0,
         "refreshed_count": 6,
         "removed": 0
@@ -19303,6 +19373,17 @@
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 2
+      },
+      {
+        "added": 0,
+        "count": 6,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 5,
+        "promoted_percentage": 83.3,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "stylowe_pokoje_ania": [
@@ -20795,6 +20876,17 @@
         "added": 0,
         "count": 2,
         "date": "2026-12-04",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 2,
+        "date": "2026-12-05",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
@@ -22767,8 +22859,8 @@
         "count": 6,
         "date": "2026-09-05",
         "median_price": null,
-        "promoted_count": 4,
-        "promoted_percentage": 66.7,
+        "promoted_count": 2,
+        "promoted_percentage": 33.3,
         "reactivated_count": 0,
         "refreshed_count": 4,
         "removed": 0
@@ -23750,6 +23842,17 @@
         "promoted_percentage": 100.0,
         "reactivated_count": 0,
         "refreshed_count": 2,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 2,
+        "date": "2026-12-05",
+        "median_price": null,
+        "promoted_count": 2,
+        "promoted_percentage": 100.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
         "removed": 0
       }
     ],
@@ -25889,15 +25992,15 @@
         "removed": 18
       },
       {
-        "added": 31,
+        "added": 21,
         "count": 840,
         "date": "2026-09-05",
         "median_price": 1000,
-        "promoted_count": 61,
-        "promoted_percentage": 7.3,
+        "promoted_count": 81,
+        "promoted_percentage": 9.6,
         "reactivated_count": 10,
         "refreshed_count": 68,
-        "removed": 20
+        "removed": 14
       },
       {
         "added": 26,
@@ -26875,8 +26978,19 @@
         "promoted_count": 21,
         "promoted_percentage": 5.1,
         "reactivated_count": 8,
-        "refreshed_count": 22,
+        "refreshed_count": 30,
         "removed": 19
+      },
+      {
+        "added": 10,
+        "count": 412,
+        "date": "2026-12-05",
+        "median_price": 900,
+        "promoted_count": 20,
+        "promoted_percentage": 4.9,
+        "reactivated_count": 7,
+        "refreshed_count": 21,
+        "removed": 12
       }
     ]
   }
