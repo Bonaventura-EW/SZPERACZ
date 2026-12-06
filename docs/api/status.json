@@ -3,21 +3,21 @@
   "message": "Skan 10 profili zakończony pomyślnie",
   "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-05T16:16:54Z",
-    "duration_seconds": 126,
+    "timestamp": "2026-12-06T11:49:40Z",
+    "duration_seconds": 118,
     "profiles_scanned": 10,
-    "total_listings": 519,
-    "added": 10,
-    "removed": 12,
-    "new_listings": 10,
-    "price_changes": 0,
+    "total_listings": 512,
+    "added": 4,
+    "removed": 11,
+    "new_listings": 4,
+    "price_changes": 1,
     "errors": [],
     "http_impersonate": "chrome131",
     "http_impersonate_rotations": 0
   },
   "nextScan": {
-    "scheduled": "2026-12-06T07:00:00Z",
-    "in_seconds": 52985
+    "scheduled": "2026-12-07T07:00:00Z",
+    "in_seconds": 69019
   },
   "profiles": {
     "pokojewlublinie": {
@@ -29,7 +29,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -42,7 +42,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=6, header=6",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -55,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.4,
+      "duration_seconds": 1.6,
       "ok": true,
       "error": null
     },
@@ -68,7 +68,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=1, header=1",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.1,
       "ok": true,
       "error": null
     },
@@ -81,7 +81,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=79, header=79",
-      "duration_seconds": 9.8,
+      "duration_seconds": 10.9,
       "ok": true,
       "error": null
     },
@@ -107,7 +107,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -133,20 +133,20 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 412,
-      "added": 10,
-      "removed": 12,
-      "new_listings": 10,
-      "price_changes": 0,
+      "count": 405,
+      "added": 4,
+      "removed": 11,
+      "new_listings": 4,
+      "price_changes": 1,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=412, header=415",
-      "duration_seconds": 99.2,
+      "crosscheck_detail": "scraped=405, header=408",
+      "duration_seconds": 87.9,
       "ok": true,
       "error": null
     }
