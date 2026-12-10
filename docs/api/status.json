@@ -6,35 +6,35 @@
       "profile": "wszystkie_pokoje",
       "type": "stale_listings",
       "severity": "warning",
-      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 17), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
+      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 18), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
       "stale_count": 1,
-      "max_missed_scans": 17,
+      "max_missed_scans": 18,
       "stale_items": [
         {
           "id": "1doB1Q",
           "url": "https://www.olx.pl/d/oferta/pokoj-22m2-lublin-lipowa-srodmiescie-w-mieszkaniu-studenckim-wszystkie-oplaty-w-cenie-CID3-ID1doB1Q.html?search_reason=search%7Cpromoted",
           "title": "Pokój 22m2 Lublin Lipowa Śródmieście w mieszkaniu studenckim, wszystkie opłaty w cenie",
-          "missed_scans": 17
+          "missed_scans": 18
         }
       ]
     }
   ],
   "lastScan": {
-    "timestamp": "2026-12-10T01:14:30Z",
-    "duration_seconds": 122,
+    "timestamp": "2026-12-10T23:57:10Z",
+    "duration_seconds": 112,
     "profiles_scanned": 10,
-    "total_listings": 511,
+    "total_listings": 495,
     "added": 0,
     "removed": 0,
     "new_listings": 0,
-    "price_changes": 0,
+    "price_changes": 7,
     "errors": [],
     "http_impersonate": "chrome131",
     "http_impersonate_rotations": 0
   },
   "nextScan": {
-    "scheduled": "2026-12-10T07:00:00Z",
-    "in_seconds": 20729
+    "scheduled": "2026-12-11T07:00:00Z",
+    "in_seconds": 25369
   },
   "profiles": {
     "pokojewlublinie": {
@@ -56,10 +56,10 @@
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 0,
+      "price_changes": 2,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.6,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -72,7 +72,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.7,
+      "duration_seconds": 2.0,
       "ok": true,
       "error": null
     },
@@ -91,14 +91,14 @@
     },
     "mzuri": {
       "label": "mzuri",
-      "count": 77,
+      "count": 73,
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 0,
+      "price_changes": 2,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=77, header=77",
-      "duration_seconds": 12.2,
+      "crosscheck_detail": "scraped=73, header=73",
+      "duration_seconds": 10.3,
       "ok": true,
       "error": null
     },
@@ -111,7 +111,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -124,7 +124,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.6,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -137,7 +137,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -150,20 +150,20 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 405,
+      "count": 393,
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 0,
+      "price_changes": 3,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=405, header=408",
-      "duration_seconds": 91.4,
+      "crosscheck_detail": "scraped=393, header=395",
+      "duration_seconds": 83.3,
       "ok": true,
       "error": null
     }
