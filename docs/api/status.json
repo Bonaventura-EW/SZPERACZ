@@ -6,35 +6,35 @@
       "profile": "wszystkie_pokoje",
       "type": "stale_listings",
       "severity": "warning",
-      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 18), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
+      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 19), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
       "stale_count": 1,
-      "max_missed_scans": 18,
+      "max_missed_scans": 19,
       "stale_items": [
         {
           "id": "1doB1Q",
           "url": "https://www.olx.pl/d/oferta/pokoj-22m2-lublin-lipowa-srodmiescie-w-mieszkaniu-studenckim-wszystkie-oplaty-w-cenie-CID3-ID1doB1Q.html?search_reason=search%7Cpromoted",
           "title": "Pokój 22m2 Lublin Lipowa Śródmieście w mieszkaniu studenckim, wszystkie opłaty w cenie",
-          "missed_scans": 18
+          "missed_scans": 19
         }
       ]
     }
   ],
   "lastScan": {
-    "timestamp": "2026-12-10T23:57:10Z",
-    "duration_seconds": 112,
+    "timestamp": "2026-12-11T04:02:34Z",
+    "duration_seconds": 110,
     "profiles_scanned": 10,
     "total_listings": 495,
     "added": 0,
     "removed": 0,
     "new_listings": 0,
-    "price_changes": 7,
+    "price_changes": 0,
     "errors": [],
     "http_impersonate": "chrome131",
     "http_impersonate_rotations": 0
   },
   "nextScan": {
     "scheduled": "2026-12-11T07:00:00Z",
-    "in_seconds": 25369
+    "in_seconds": 10645
   },
   "profiles": {
     "pokojewlublinie": {
@@ -46,7 +46,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.6,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -56,10 +56,10 @@
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 2,
+      "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -72,7 +72,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 2.0,
+      "duration_seconds": 1.6,
       "ok": true,
       "error": null
     },
@@ -85,7 +85,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=1, header=1",
-      "duration_seconds": 0.2,
+      "duration_seconds": 3.1,
       "ok": true,
       "error": null
     },
@@ -95,10 +95,10 @@
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 2,
+      "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=73, header=73",
-      "duration_seconds": 10.3,
+      "duration_seconds": 11.5,
       "ok": true,
       "error": null
     },
@@ -111,7 +111,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -124,7 +124,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -160,10 +160,10 @@
       "added": 0,
       "removed": 0,
       "new_listings": 0,
-      "price_changes": 3,
+      "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=393, header=395",
-      "duration_seconds": 83.3,
+      "duration_seconds": 78.6,
       "ok": true,
       "error": null
     }
