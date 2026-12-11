@@ -3154,3 +3154,13 @@
 {"date": "2026-12-11", "time": "04:02", "profile": "myrent", "count": 3, "crosscheck": "passed", "change": 0, "source": "scan"}
 {"date": "2026-12-11", "time": "04:02", "profile": "mat", "count": 0, "crosscheck": "passed", "change": 0, "source": "scan"}
 {"date": "2026-12-11", "time": "04:02", "profile": "wszystkie_pokoje", "count": 393, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "pokojewlublinie", "count": 3, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "poqui", "count": 7, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "artymiuk", "count": 11, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "dawny_patron", "count": 1, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "mzuri", "count": 67, "crosscheck": "passed", "change": -6, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "villahome", "count": 2, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "stylowe_pokoje_ania", "count": 2, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "myrent", "count": 3, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "mat", "count": 0, "crosscheck": "passed", "change": 0, "source": "scan"}
+{"date": "2026-12-11", "time": "22:24", "profile": "wszystkie_pokoje", "count": 392, "crosscheck": "passed", "change": -1, "source": "scan"}
