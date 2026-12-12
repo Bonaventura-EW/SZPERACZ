@@ -427,6 +427,12 @@ Brak testów automatycznych i lintera w repo — weryfikacja przez `--scan`/`--s
   wyników OLX zdąży minąć, a „przeprowadzka" nie zdąży zafałszować stanu profilu.
   Zweryfikowane na żywych danych: 20/20 ogłoszeń OBECNYCH w wynikach Lublina daje
   `False` (także te z dzielnic, np. Czuby) — zero fałszywych archiwizacji.
+- **Kolejny skan tego samego dnia ZAWSZE aktualizuje wpis `daily_counts` (od 2026-12-12).**
+  Był warunek `count >= today_entry["count"]`: drugi skan z mniejszą liczbą ogłoszeń nie
+  zapisywał nic — także `added`/`removed` — a następny skan porównywał już z nowym stanem
+  i dawał 0/0 (22 dni z utraconymi danymi w 90 dniach). Przy opóźnionym cronie GitHuba
+  (§3 failsafe) dwa skany dziennie to norma. Nie przywracaj tego warunku: przed skanem
+  częściowym chroni `is_scraper_error` (shortfall/incomplete), nie porównanie liczb.
 - **Kategoria przez API OLX, nie przez stronę (od 2026-12-12).** `api/v1/offers?category_id=11&city_id=10119`
   zwraca ten sam zbiór co strona kategorii (test: 394/394 vs 392/394 z Playwrighta, ceny 1:1) w ~10 s
   zamiast ~80 s. **API wstawia ogłoszenia promowane na KAŻDĄ stronę wyników** — surowe wiersze mają

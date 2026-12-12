@@ -13,6 +13,29 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.0.0/).
 
 ---
 
+## [2026-12-12] - 🐛 Drugi skan dnia nie gubi już przybyło/zniknęło
+
+### Problem
+`generate_dashboard_json()` aktualizował dzisiejszy wpis `daily_counts` tylko gdy
+`count >= today_entry["count"]`. Gdy drugi skan dnia znalazł mniej ogłoszeń, przepadał cały
+wpis razem z `added`/`removed`, a kolejny skan porównywał już z zaktualizowanym
+`current_listings` i dawał 0/0. Przykład 10.12: skan 23:57 UTC zarchiwizował 20 ogłoszeń
+(405 → 393), wpis dnia został 405 i 0/0. W ostatnich 90 dniach — 22 takie dni
+(ledger ma niższy ostatni `count` niż `daily_counts`). Problem nasilił się, bo cron GitHuba
+startuje 9–17 h po czasie i failsafe dokłada drugi skan kilka godzin później.
+
+### Fixed 🐛
+- Wpis dnia aktualizowany przy każdym skanie (stan = ostatni skan, flow sumowany).
+  Mediana nowych ogłoszeń nie jest kasowana przez skan bez nowych ogłoszeń.
+- Test: dane z `main` (wpis 12.12 = 392) + nowy skan 391 → wpis 391, +5/−6
+  (2 nowe + 3 reaktywacje / 6 zarchiwizowanych); przed poprawką zostawało 392 i 0/0.
+
+### Dane
+22 historyczne dni NIE są poprawione tym commitem (liczba i flow z utraconego skanu da się
+odtworzyć z migawek w historii gita — osobna naprawa danych).
+
+---
+
 ## [2026-12-12] - 🎯 Kategoria przez API OLX + rodzaje promocji i odświeżeń
 
 ### Problem

@@ -2464,46 +2464,55 @@ def generate_dashboard_json(scan_results, scan_timestamp):
 
             today_entry = next((d for d in dc if d["date"] == today), None)
             if today_entry:
-                if result["count"] >= today_entry["count"]:
-                    today_entry["count"] = result["count"]
-                    today_entry["timestamp"] = now_str
+                # Kolejny skan tego samego dnia ZAWSZE aktualizuje wpis dnia (stan = ostatni
+                # skan, przybyło/zniknęło sumowane). Do 2026-12-12 był tu warunek
+                # `count >= today_entry["count"]`: gdy drugi skan znalazł mniej ogłoszeń,
+                # cały wpis — razem z flow — przepadał, a następny skan porównywał już
+                # z nowym stanem i pokazywał 0/0 (22 dni z utraconymi danymi w 90 dniach,
+                # np. 10.12: 20 zarchiwizowanych ogłoszeń, wykres 0/0). Ochronę przed
+                # skanem częściowym daje is_scraper_error (shortfall/incomplete) wyżej.
+                today_entry["count"] = result["count"]
+                today_entry["timestamp"] = now_str
+                # Mediana nowych ogłoszeń: kolejny skan dnia bez nowych ogłoszeń nie
+                # kasuje wartości z poprzedniego skanu.
+                if median_price is not None or "median_price" not in today_entry:
                     today_entry["median_price"] = median_price
 
-                    # NEW: Update promoted stats
-                    total = result["count"]
-                    promoted_count = sum(1 for l in result["listings"] if l.get("is_promoted"))
-                    promoted_pct = round(promoted_count / total * 100, 1) if total > 0 else 0
+                # NEW: Update promoted stats
+                total = result["count"]
+                promoted_count = sum(1 for l in result["listings"] if l.get("is_promoted"))
+                promoted_pct = round(promoted_count / total * 100, 1) if total > 0 else 0
 
-                    promo_breakdown = {}
-                    for l in result["listings"]:
-                        if l.get("is_promoted"):
-                            ptype = promotion_breakdown_key(l)
-                            promo_breakdown[ptype] = promo_breakdown.get(ptype, 0) + 1
+                promo_breakdown = {}
+                for l in result["listings"]:
+                    if l.get("is_promoted"):
+                        ptype = promotion_breakdown_key(l)
+                        promo_breakdown[ptype] = promo_breakdown.get(ptype, 0) + 1
 
-                    today_entry["promoted_count"] = promoted_count
-                    today_entry["promoted_percentage"] = promoted_pct
-                    today_entry["promotion_breakdown"] = promo_breakdown
-                    today_entry["price_distribution"] = price_dist
+                today_entry["promoted_count"] = promoted_count
+                today_entry["promoted_percentage"] = promoted_pct
+                today_entry["promotion_breakdown"] = promo_breakdown
+                today_entry["price_distribution"] = price_dist
 
-                    # NEW: Flow (przybyło/zniknęło) — update przy kolejnym scanie dnia
-                    # Akumulujemy: added z obecnego scanu + dotychczasowa suma added dnia
-                    # Analogicznie removed. Ostatecznie i tak zapisujemy kumulację wszystkich ruchów w ciągu dnia.
-                    if flow_added is not None:
-                        prev_added = today_entry.get("added") or 0
-                        prev_removed = today_entry.get("removed") or 0
-                        today_entry["added"] = prev_added + flow_added
-                        today_entry["removed"] = prev_removed + flow_removed
-                    else:
-                        today_entry.setdefault("added", None)
-                        today_entry.setdefault("removed", None)
+                # NEW: Flow (przybyło/zniknęło) — update przy kolejnym scanie dnia
+                # Akumulujemy: added z obecnego scanu + dotychczasowa suma added dnia
+                # Analogicznie removed. Ostatecznie i tak zapisujemy kumulację wszystkich ruchów w ciągu dnia.
+                if flow_added is not None:
+                    prev_added = today_entry.get("added") or 0
+                    prev_removed = today_entry.get("removed") or 0
+                    today_entry["added"] = prev_added + flow_added
+                    today_entry["removed"] = prev_removed + flow_removed
+                else:
+                    today_entry.setdefault("added", None)
+                    today_entry.setdefault("removed", None)
 
-                    # refreshed_count/reactivated_count przelicza recompute_daily_refresh_reactivation()
-                    # na końcu przetwarzania profilu (projekcja z historii ogłoszeń)
+                # refreshed_count/reactivated_count przelicza recompute_daily_refresh_reactivation()
+                # na końcu przetwarzania profilu (projekcja z historii ogłoszeń)
 
-                    # Przelicz change względem wczoraj, nie poprzedniej wartości dzisiejszej
-                    yesterday_entry = dc[-2] if len(dc) >= 2 else None
-                    if yesterday_entry:
-                        today_entry["change"] = result["count"] - yesterday_entry["count"]
+                # Przelicz change względem wczoraj, nie poprzedniej wartości dzisiejszej
+                yesterday_entry = dc[-2] if len(dc) >= 2 else None
+                if yesterday_entry:
+                    today_entry["change"] = result["count"] - yesterday_entry["count"]
             else:
                 prev_c = dc[-1]["count"] if dc else None
                 ch = result["count"] - prev_c if prev_c is not None else 0
