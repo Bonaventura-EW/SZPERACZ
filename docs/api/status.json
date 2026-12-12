@@ -6,27 +6,27 @@
       "profile": "wszystkie_pokoje",
       "type": "stale_listings",
       "severity": "warning",
-      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 22), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
+      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 23), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
       "stale_count": 1,
-      "max_missed_scans": 22,
+      "max_missed_scans": 23,
       "stale_items": [
         {
           "id": "1doB1Q",
           "url": "https://www.olx.pl/d/oferta/pokoj-22m2-lublin-lipowa-srodmiescie-w-mieszkaniu-studenckim-wszystkie-oplaty-w-cenie-CID3-ID1doB1Q.html?search_reason=search%7Cpromoted",
           "title": "Pokój 22m2 Lublin Lipowa Śródmieście w mieszkaniu studenckim, wszystkie opłaty w cenie",
-          "missed_scans": 22
+          "missed_scans": 23
         }
       ]
     }
   ],
   "lastScan": {
-    "timestamp": "2026-12-12T12:43:56Z",
-    "duration_seconds": 43,
+    "timestamp": "2026-12-12T23:00:56Z",
+    "duration_seconds": 44,
     "profiles_scanned": 10,
-    "total_listings": 487,
-    "added": 5,
-    "removed": 6,
-    "new_listings": 5,
+    "total_listings": 479,
+    "added": 8,
+    "removed": 17,
+    "new_listings": 8,
     "price_changes": 1,
     "errors": [],
     "http_impersonate": "chrome131",
@@ -34,19 +34,19 @@
   },
   "nextScan": {
     "scheduled": "2026-12-13T07:00:00Z",
-    "in_seconds": 65763
+    "in_seconds": 28743
   },
   "profiles": {
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 391,
-      "added": 5,
-      "removed": 6,
-      "new_listings": 5,
+      "count": 383,
+      "added": 8,
+      "removed": 17,
+      "new_listings": 8,
       "price_changes": 1,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=391, header=391",
-      "duration_seconds": 13.6,
+      "crosscheck_detail": "scraped=383, header=383",
+      "duration_seconds": 13.4,
       "ok": true,
       "error": null
     },
@@ -59,7 +59,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -72,7 +72,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -85,7 +85,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.8,
+      "duration_seconds": 2.1,
       "ok": true,
       "error": null
     },
@@ -98,7 +98,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=1, header=1",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -111,7 +111,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=67, header=67",
-      "duration_seconds": 10.6,
+      "duration_seconds": 12.2,
       "ok": true,
       "error": null
     },
@@ -124,7 +124,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -150,7 +150,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -163,7 +163,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.6,
       "ok": true,
       "error": null
     }
