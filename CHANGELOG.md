@@ -30,9 +30,18 @@ startuje 9–17 h po czasie i failsafe dokłada drugi skan kilka godzin późnie
 - Test: dane z `main` (wpis 12.12 = 392) + nowy skan 391 → wpis 391, +5/−6
   (2 nowe + 3 reaktywacje / 6 zarchiwizowanych); przed poprawką zostawało 392 i 0/0.
 
-### Dane
-22 historyczne dni NIE są poprawione tym commitem (liczba i flow z utraconego skanu da się
-odtworzyć z migawek w historii gita — osobna naprawa danych).
+### Dane 📦 — `rebuild_lost_rescans_20261212.py`
+22 dni (09-13 … 12-11; głównie `wszystkie_pokoje` i `mzuri`) naprawione z historii gita:
+flow każdego skanu = różnica `current_listings` między jego migawką a migawką poprzedniego
+skanu (ta sama definicja co w scraperze), `count` z ledgera (zapisywał każdy skan),
+promocje i rozkład cen z migawki ostatniego skanu dnia; `change` dnia D i D+1 przeliczony.
+- **Walidacja metody:** na 650 dniach z jednym skanem odtworzone added/removed są zgodne
+  z zapisanymi 1:1 (650/650). Dzień, w którym `count` z ledgera ≠ migawka, jest pomijany
+  (19.09 — drugi skan był błędny i słusznie nic nie zmienił).
+- Przykłady: 10.12 `wszystkie_pokoje` 405, +0/−0 → 393, +8/−20; 08.12 415, 0/0 → 411, +6/−11;
+  11.12 `mzuri` 73, 0/0 → 67, +1/−6.
+- Ślad: `rescan_corrected: true` + `rescan_original` (stare count/added/removed).
+  Ledger nietknięty (był poprawny). `trend_full.json` przeliczony.
 
 ---
 

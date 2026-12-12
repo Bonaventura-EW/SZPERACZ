@@ -134,6 +134,12 @@ Pełna lista: `requirements.txt`.
   (krok dynamiczny → siatka 25 zł). Dane bierze dokładnie: wprost z drobnych kubełków albo z migawki
   `dashboard_data.json` w historii gita, weryfikowanej starym algorytmem (patrz §7). Wymaga historii gita
   ~90 dni wstecz (`git fetch --shallow-since=...`). Dry-run domyślnie, zapis na `--apply`, idempotentny.
+- `rebuild_lost_rescans_20261212.py` — jednorazowa naprawa 22 dni, w których kolejny skan dnia
+  z mniejszą liczbą ogłoszeń przepadł w `daily_counts` (bug `count >= wpis_dnia`, patrz §7).
+  Flow odtwarzany z różnic `current_listings` między migawkami skanów w historii gita,
+  `count` z ledgera; walidacja na dniach z jednym skanem (650/650 zgodnych 1:1). Ślad:
+  `rescan_corrected` + `rescan_original`. Dry-run domyślnie, `--apply`, idempotentny;
+  wymaga `git fetch --shallow-since=...` ~90 dni wstecz.
 - `backfill_prices.py` (przestarzały) / `backfill_price_distribution.py` — uzupełnianie historii cen
   (rozkład z REKONSTRUKCJI — przybliżony, patrz §7; tylko dla wpisów bez `price_distribution`).
   > Te skrypty modyfikują `data/*.json`. Uruchamiaj świadomie, rób kopię/commit przed.
@@ -228,7 +234,7 @@ CHANGELOG.md (pełna historia zmian) + raporty napraw (NAPRAWA_*, ROOT_CAUSE_RAP
       "daily_counts": [ {date, count, change, added, removed, new_count, median_price,
                          price_distribution, refreshed_count, reactivated_count, promoted_count,
                          promotion_breakdown, refreshed_auto_count?, refreshed_paid_count?, refreshed_free_count?,
-                         removed_corrected?, removed_original?} ], // limit 90 dni; pola *_corrected/*_original = ślad ręcznej korekty
+                         removed_corrected?, removed_original?, rescan_corrected?, rescan_original?} ], // limit 90 dni; pola *_corrected/*_original = ślad ręcznej korekty
                                                              // promotion_breakdown = {"top_ad_7d": n, "homepage_7d": n, ...} (od 2026-12-12)
                                                              // price_distribution = [{from, to, count}] co 25 zł,
                                                              // tylko niepuste kubełki, rosnąco po `from` (od 2026-11-03)

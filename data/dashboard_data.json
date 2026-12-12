@@ -17726,35 +17726,34 @@
         },
         {
           "added": 0,
-          "change": 0,
-          "count": 3,
+          "change": -2,
+          "count": 1,
           "date": "2026-11-28",
           "median_price": null,
           "price_distribution": [
             {
-              "count": 2,
+              "count": 1,
               "from": 650,
               "to": 675
-            },
-            {
-              "count": 1,
-              "from": 825,
-              "to": 850
             }
           ],
-          "promoted_count": 1,
-          "promoted_percentage": 33.3,
-          "promotion_breakdown": {
-            "premium": 1
-          },
+          "promoted_count": 0,
+          "promoted_percentage": 0.0,
+          "promotion_breakdown": {},
           "reactivated_count": 0,
           "refreshed_count": 0,
-          "removed": 0,
-          "timestamp": "2026-11-28 15:28:38"
+          "removed": 2,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 3,
+            "removed": 0
+          },
+          "timestamp": "2026-11-28 16:05:48"
         },
         {
           "added": 0,
-          "change": -2,
+          "change": 0,
           "count": 1,
           "date": "2026-11-29",
           "median_price": null,
@@ -19567,8 +19566,8 @@
         },
         {
           "added": 0,
-          "change": 0,
-          "count": 5,
+          "change": -1,
+          "count": 4,
           "date": "2026-09-15",
           "median_price": null,
           "price_distribution": [
@@ -19578,7 +19577,7 @@
               "to": 825
             },
             {
-              "count": 2,
+              "count": 1,
               "from": 850,
               "to": 875
             },
@@ -19589,18 +19588,24 @@
             }
           ],
           "promoted_count": 1,
-          "promoted_percentage": 20.0,
+          "promoted_percentage": 25.0,
           "promotion_breakdown": {
             "pushup": 1
           },
           "reactivated_count": 0,
           "refreshed_count": 0,
-          "removed": 0,
-          "timestamp": "2026-09-15 10:35:47"
+          "removed": 1,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 5,
+            "removed": 0
+          },
+          "timestamp": "2026-09-15 12:36:54"
         },
         {
           "added": 0,
-          "change": -1,
+          "change": 0,
           "count": 4,
           "date": "2026-09-16",
           "median_price": null,
@@ -42993,7 +42998,7 @@
         {
           "added": 0,
           "change": 0,
-          "count": 73,
+          "count": 72,
           "date": "2026-09-13",
           "median_price": null,
           "price_distribution": [
@@ -43264,28 +43269,29 @@
             },
             {
               "count": 1,
-              "from": 4900,
-              "to": 4925
-            },
-            {
-              "count": 1,
               "from": 6900,
               "to": 6925
             }
           ],
-          "promoted_count": 69,
-          "promoted_percentage": 94.5,
+          "promoted_count": 68,
+          "promoted_percentage": 94.4,
           "promotion_breakdown": {
-            "premium": 69
+            "premium": 68
           },
           "reactivated_count": 0,
           "refreshed_count": 1,
-          "removed": 0,
-          "timestamp": "2026-09-13 10:21:11"
+          "removed": 1,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 73,
+            "removed": 0
+          },
+          "timestamp": "2026-09-13 12:41:05"
         },
         {
           "added": 10,
-          "change": 3,
+          "change": 4,
           "count": 76,
           "date": "2026-09-14",
           "median_price": 1645,
@@ -46441,8 +46447,8 @@
         },
         {
           "added": 2,
-          "change": -1,
-          "count": 79,
+          "change": -2,
+          "count": 78,
           "date": "2026-09-24",
           "median_price": 2700,
           "price_distribution": [
@@ -46542,7 +46548,7 @@
               "to": 1875
             },
             {
-              "count": 2,
+              "count": 1,
               "from": 1975,
               "to": 2000
             },
@@ -46747,19 +46753,25 @@
               "to": 6925
             }
           ],
-          "promoted_count": 77,
-          "promoted_percentage": 97.5,
+          "promoted_count": 76,
+          "promoted_percentage": 97.4,
           "promotion_breakdown": {
-            "premium": 77
+            "premium": 76
           },
           "reactivated_count": 0,
           "refreshed_count": 5,
-          "removed": 3,
-          "timestamp": "2026-09-24 10:46:25"
+          "removed": 4,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 2,
+            "count": 79,
+            "removed": 3
+          },
+          "timestamp": "2026-09-24 12:41:06"
         },
         {
           "added": 7,
-          "change": 2,
+          "change": 3,
           "count": 81,
           "date": "2026-09-25",
           "median_price": 1500,
@@ -55841,8 +55853,8 @@
         },
         {
           "added": 3,
-          "change": 1,
-          "count": 91,
+          "change": 0,
+          "count": 90,
           "date": "2026-10-22",
           "median_price": 2790,
           "price_distribution": [
@@ -55997,7 +56009,7 @@
               "to": 2125
             },
             {
-              "count": 3,
+              "count": 2,
               "from": 2150,
               "to": 2175
             },
@@ -56172,20 +56184,25 @@
               "to": 6000
             }
           ],
-          "promoted_count": 87,
-          "promoted_percentage": 95.6,
+          "promoted_count": 85,
+          "promoted_percentage": 94.4,
           "promotion_breakdown": {
-            "premium": 86,
-            "pushup": 1
+            "premium": 85
           },
           "reactivated_count": 0,
           "refreshed_count": 0,
-          "removed": 2,
-          "timestamp": "2026-10-22 12:02:03"
+          "removed": 3,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 3,
+            "count": 91,
+            "removed": 2
+          },
+          "timestamp": "2026-10-22 12:54:56"
         },
         {
           "added": 3,
-          "change": -2,
+          "change": -1,
           "count": 89,
           "date": "2026-10-23",
           "median_price": 3000,
@@ -67767,8 +67784,8 @@
         },
         {
           "added": 3,
-          "change": 3,
-          "count": 136,
+          "change": -5,
+          "count": 128,
           "date": "2026-11-28",
           "median_price": 1850,
           "price_distribution": [
@@ -67806,11 +67823,6 @@
               "count": 2,
               "from": 775,
               "to": 800
-            },
-            {
-              "count": 1,
-              "from": 800,
-              "to": 825
             },
             {
               "count": 1,
@@ -67938,7 +67950,7 @@
               "to": 1975
             },
             {
-              "count": 5,
+              "count": 4,
               "from": 1975,
               "to": 2000
             },
@@ -67983,7 +67995,7 @@
               "to": 2400
             },
             {
-              "count": 5,
+              "count": 4,
               "from": 2400,
               "to": 2425
             },
@@ -68013,7 +68025,7 @@
               "to": 2675
             },
             {
-              "count": 4,
+              "count": 3,
               "from": 2700,
               "to": 2725
             },
@@ -68023,7 +68035,7 @@
               "to": 2800
             },
             {
-              "count": 3,
+              "count": 2,
               "from": 2800,
               "to": 2825
             },
@@ -68049,11 +68061,6 @@
             },
             {
               "count": 1,
-              "from": 3075,
-              "to": 3100
-            },
-            {
-              "count": 1,
               "from": 3150,
               "to": 3175
             },
@@ -68061,11 +68068,6 @@
               "count": 1,
               "from": 3200,
               "to": 3225
-            },
-            {
-              "count": 1,
-              "from": 3300,
-              "to": 3325
             },
             {
               "count": 1,
@@ -68081,11 +68083,6 @@
               "count": 1,
               "from": 3575,
               "to": 3600
-            },
-            {
-              "count": 1,
-              "from": 3700,
-              "to": 3725
             },
             {
               "count": 1,
@@ -68108,19 +68105,25 @@
               "to": 6000
             }
           ],
-          "promoted_count": 103,
-          "promoted_percentage": 75.7,
+          "promoted_count": 99,
+          "promoted_percentage": 77.3,
           "promotion_breakdown": {
-            "premium": 103
+            "premium": 99
           },
           "reactivated_count": 3,
           "refreshed_count": 0,
-          "removed": 8,
-          "timestamp": "2026-11-28 15:28:38"
+          "removed": 13,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 3,
+            "count": 136,
+            "removed": 8
+          },
+          "timestamp": "2026-11-28 16:05:48"
         },
         {
           "added": 4,
-          "change": -16,
+          "change": -8,
           "count": 120,
           "date": "2026-11-29",
           "median_price": 2945,
@@ -70249,8 +70252,8 @@
         },
         {
           "added": 0,
-          "change": 0,
-          "count": 78,
+          "change": -2,
+          "count": 76,
           "date": "2026-12-08",
           "median_price": null,
           "price_distribution": [
@@ -70265,7 +70268,7 @@
               "to": 725
             },
             {
-              "count": 1,
+              "count": 2,
               "from": 750,
               "to": 775
             },
@@ -70273,6 +70276,11 @@
               "count": 1,
               "from": 875,
               "to": 900
+            },
+            {
+              "count": 1,
+              "from": 900,
+              "to": 925
             },
             {
               "count": 3,
@@ -70285,7 +70293,7 @@
               "to": 1000
             },
             {
-              "count": 3,
+              "count": 2,
               "from": 1025,
               "to": 1050
             },
@@ -70298,11 +70306,6 @@
               "count": 1,
               "from": 1125,
               "to": 1150
-            },
-            {
-              "count": 1,
-              "from": 1200,
-              "to": 1225
             },
             {
               "count": 1,
@@ -70350,7 +70353,7 @@
               "to": 2100
             },
             {
-              "count": 1,
+              "count": 3,
               "from": 2100,
               "to": 2125
             },
@@ -70360,9 +70363,19 @@
               "to": 2175
             },
             {
-              "count": 1,
+              "count": 2,
               "from": 2175,
               "to": 2200
+            },
+            {
+              "count": 1,
+              "from": 2200,
+              "to": 2225
+            },
+            {
+              "count": 1,
+              "from": 2250,
+              "to": 2275
             },
             {
               "count": 2,
@@ -70371,16 +70384,11 @@
             },
             {
               "count": 1,
-              "from": 2300,
-              "to": 2325
-            },
-            {
-              "count": 2,
               "from": 2350,
               "to": 2375
             },
             {
-              "count": 3,
+              "count": 1,
               "from": 2375,
               "to": 2400
             },
@@ -70400,12 +70408,7 @@
               "to": 2525
             },
             {
-              "count": 1,
-              "from": 2575,
-              "to": 2600
-            },
-            {
-              "count": 6,
+              "count": 5,
               "from": 2600,
               "to": 2625
             },
@@ -70430,11 +70433,6 @@
               "to": 2850
             },
             {
-              "count": 1,
-              "from": 2950,
-              "to": 2975
-            },
-            {
               "count": 3,
               "from": 3000,
               "to": 3025
@@ -70445,6 +70443,11 @@
               "to": 3225
             },
             {
+              "count": 2,
+              "from": 3275,
+              "to": 3300
+            },
+            {
               "count": 1,
               "from": 3300,
               "to": 3325
@@ -70453,16 +70456,6 @@
               "count": 1,
               "from": 3375,
               "to": 3400
-            },
-            {
-              "count": 1,
-              "from": 3475,
-              "to": 3500
-            },
-            {
-              "count": 1,
-              "from": 3500,
-              "to": 3525
             },
             {
               "count": 1,
@@ -70485,19 +70478,25 @@
               "to": 6000
             }
           ],
-          "promoted_count": 78,
+          "promoted_count": 76,
           "promoted_percentage": 100.0,
           "promotion_breakdown": {
-            "premium": 78
+            "premium": 76
           },
           "reactivated_count": 0,
           "refreshed_count": 1,
-          "removed": 0,
-          "timestamp": "2026-12-08 00:16:20"
+          "removed": 2,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 78,
+            "removed": 0
+          },
+          "timestamp": "2026-12-08 19:27:03"
         },
         {
           "added": 2,
-          "change": -1,
+          "change": 1,
           "count": 77,
           "date": "2026-12-09",
           "median_price": 2450,
@@ -70739,253 +70738,10 @@
           "timestamp": "2026-12-09 22:16:11"
         },
         {
-          "added": 0,
-          "change": 0,
-          "count": 77,
-          "date": "2026-12-10",
-          "median_price": null,
-          "price_distribution": [
-            {
-              "count": 1,
-              "from": 525,
-              "to": 550
-            },
-            {
-              "count": 2,
-              "from": 700,
-              "to": 725
-            },
-            {
-              "count": 2,
-              "from": 750,
-              "to": 775
-            },
-            {
-              "count": 1,
-              "from": 875,
-              "to": 900
-            },
-            {
-              "count": 1,
-              "from": 900,
-              "to": 925
-            },
-            {
-              "count": 3,
-              "from": 950,
-              "to": 975
-            },
-            {
-              "count": 1,
-              "from": 975,
-              "to": 1000
-            },
-            {
-              "count": 2,
-              "from": 1025,
-              "to": 1050
-            },
-            {
-              "count": 1,
-              "from": 1100,
-              "to": 1125
-            },
-            {
-              "count": 1,
-              "from": 1125,
-              "to": 1150
-            },
-            {
-              "count": 1,
-              "from": 1250,
-              "to": 1275
-            },
-            {
-              "count": 2,
-              "from": 1400,
-              "to": 1425
-            },
-            {
-              "count": 1,
-              "from": 1550,
-              "to": 1575
-            },
-            {
-              "count": 1,
-              "from": 1675,
-              "to": 1700
-            },
-            {
-              "count": 1,
-              "from": 1750,
-              "to": 1775
-            },
-            {
-              "count": 2,
-              "from": 1800,
-              "to": 1825
-            },
-            {
-              "count": 4,
-              "from": 1900,
-              "to": 1925
-            },
-            {
-              "count": 1,
-              "from": 1950,
-              "to": 1975
-            },
-            {
-              "count": 2,
-              "from": 2075,
-              "to": 2100
-            },
-            {
-              "count": 3,
-              "from": 2100,
-              "to": 2125
-            },
-            {
-              "count": 1,
-              "from": 2150,
-              "to": 2175
-            },
-            {
-              "count": 2,
-              "from": 2175,
-              "to": 2200
-            },
-            {
-              "count": 1,
-              "from": 2200,
-              "to": 2225
-            },
-            {
-              "count": 1,
-              "from": 2250,
-              "to": 2275
-            },
-            {
-              "count": 2,
-              "from": 2275,
-              "to": 2300
-            },
-            {
-              "count": 1,
-              "from": 2350,
-              "to": 2375
-            },
-            {
-              "count": 1,
-              "from": 2375,
-              "to": 2400
-            },
-            {
-              "count": 6,
-              "from": 2400,
-              "to": 2425
-            },
-            {
-              "count": 1,
-              "from": 2450,
-              "to": 2475
-            },
-            {
-              "count": 4,
-              "from": 2500,
-              "to": 2525
-            },
-            {
-              "count": 5,
-              "from": 2600,
-              "to": 2625
-            },
-            {
-              "count": 2,
-              "from": 2650,
-              "to": 2675
-            },
-            {
-              "count": 1,
-              "from": 2700,
-              "to": 2725
-            },
-            {
-              "count": 1,
-              "from": 2775,
-              "to": 2800
-            },
-            {
-              "count": 1,
-              "from": 2825,
-              "to": 2850
-            },
-            {
-              "count": 1,
-              "from": 2950,
-              "to": 2975
-            },
-            {
-              "count": 3,
-              "from": 3000,
-              "to": 3025
-            },
-            {
-              "count": 1,
-              "from": 3200,
-              "to": 3225
-            },
-            {
-              "count": 2,
-              "from": 3275,
-              "to": 3300
-            },
-            {
-              "count": 1,
-              "from": 3300,
-              "to": 3325
-            },
-            {
-              "count": 1,
-              "from": 3375,
-              "to": 3400
-            },
-            {
-              "count": 1,
-              "from": 3700,
-              "to": 3725
-            },
-            {
-              "count": 1,
-              "from": 3775,
-              "to": 3800
-            },
-            {
-              "count": 2,
-              "from": 4000,
-              "to": 4025
-            },
-            {
-              "count": 1,
-              "from": 5975,
-              "to": 6000
-            }
-          ],
-          "promoted_count": 77,
-          "promoted_percentage": 100.0,
-          "promotion_breakdown": {
-            "premium": 77
-          },
-          "reactivated_count": 0,
-          "refreshed_count": 0,
-          "removed": 0,
-          "timestamp": "2026-12-10 01:14:30"
-        },
-        {
-          "added": 0,
+          "added": 1,
           "change": -4,
           "count": 73,
-          "date": "2026-12-11",
+          "date": "2026-12-10",
           "median_price": null,
           "price_distribution": [
             {
@@ -71215,13 +70971,248 @@
             "premium": 72
           },
           "reactivated_count": 0,
+          "refreshed_count": 0,
+          "removed": 5,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 77,
+            "removed": 0
+          },
+          "timestamp": "2026-12-10 23:57:10"
+        },
+        {
+          "added": 1,
+          "change": -6,
+          "count": 67,
+          "date": "2026-12-11",
+          "median_price": null,
+          "price_distribution": [
+            {
+              "count": 1,
+              "from": 525,
+              "to": 550
+            },
+            {
+              "count": 2,
+              "from": 700,
+              "to": 725
+            },
+            {
+              "count": 2,
+              "from": 750,
+              "to": 775
+            },
+            {
+              "count": 1,
+              "from": 875,
+              "to": 900
+            },
+            {
+              "count": 1,
+              "from": 900,
+              "to": 925
+            },
+            {
+              "count": 3,
+              "from": 950,
+              "to": 975
+            },
+            {
+              "count": 1,
+              "from": 975,
+              "to": 1000
+            },
+            {
+              "count": 2,
+              "from": 1025,
+              "to": 1050
+            },
+            {
+              "count": 1,
+              "from": 1100,
+              "to": 1125
+            },
+            {
+              "count": 1,
+              "from": 1250,
+              "to": 1275
+            },
+            {
+              "count": 2,
+              "from": 1675,
+              "to": 1700
+            },
+            {
+              "count": 1,
+              "from": 1750,
+              "to": 1775
+            },
+            {
+              "count": 1,
+              "from": 1800,
+              "to": 1825
+            },
+            {
+              "count": 3,
+              "from": 1900,
+              "to": 1925
+            },
+            {
+              "count": 2,
+              "from": 2075,
+              "to": 2100
+            },
+            {
+              "count": 2,
+              "from": 2100,
+              "to": 2125
+            },
+            {
+              "count": 1,
+              "from": 2150,
+              "to": 2175
+            },
+            {
+              "count": 2,
+              "from": 2175,
+              "to": 2200
+            },
+            {
+              "count": 1,
+              "from": 2200,
+              "to": 2225
+            },
+            {
+              "count": 1,
+              "from": 2250,
+              "to": 2275
+            },
+            {
+              "count": 2,
+              "from": 2275,
+              "to": 2300
+            },
+            {
+              "count": 1,
+              "from": 2300,
+              "to": 2325
+            },
+            {
+              "count": 1,
+              "from": 2375,
+              "to": 2400
+            },
+            {
+              "count": 5,
+              "from": 2400,
+              "to": 2425
+            },
+            {
+              "count": 2,
+              "from": 2500,
+              "to": 2525
+            },
+            {
+              "count": 5,
+              "from": 2600,
+              "to": 2625
+            },
+            {
+              "count": 2,
+              "from": 2650,
+              "to": 2675
+            },
+            {
+              "count": 1,
+              "from": 2700,
+              "to": 2725
+            },
+            {
+              "count": 1,
+              "from": 2775,
+              "to": 2800
+            },
+            {
+              "count": 1,
+              "from": 2825,
+              "to": 2850
+            },
+            {
+              "count": 1,
+              "from": 2950,
+              "to": 2975
+            },
+            {
+              "count": 3,
+              "from": 3000,
+              "to": 3025
+            },
+            {
+              "count": 1,
+              "from": 3200,
+              "to": 3225
+            },
+            {
+              "count": 2,
+              "from": 3275,
+              "to": 3300
+            },
+            {
+              "count": 1,
+              "from": 3300,
+              "to": 3325
+            },
+            {
+              "count": 1,
+              "from": 3375,
+              "to": 3400
+            },
+            {
+              "count": 1,
+              "from": 3575,
+              "to": 3600
+            },
+            {
+              "count": 1,
+              "from": 3700,
+              "to": 3725
+            },
+            {
+              "count": 1,
+              "from": 3775,
+              "to": 3800
+            },
+            {
+              "count": 2,
+              "from": 4000,
+              "to": 4025
+            },
+            {
+              "count": 1,
+              "from": 5975,
+              "to": 6000
+            }
+          ],
+          "promoted_count": 64,
+          "promoted_percentage": 95.5,
+          "promotion_breakdown": {
+            "premium": 64
+          },
+          "reactivated_count": 0,
           "refreshed_count": 7,
-          "removed": 0,
-          "timestamp": "2026-12-11 04:02:34"
+          "removed": 6,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 73,
+            "removed": 0
+          },
+          "timestamp": "2026-12-11 22:24:00"
         },
         {
           "added": 0,
-          "change": -6,
+          "change": 0,
           "count": 67,
           "date": "2026-12-12",
           "median_price": null,
@@ -106377,8 +106368,8 @@
         },
         {
           "added": 0,
-          "change": 0,
-          "count": 4,
+          "change": -1,
+          "count": 3,
           "date": "2026-10-15",
           "median_price": null,
           "price_distribution": [
@@ -106394,28 +106385,29 @@
             },
             {
               "count": 1,
-              "from": 775,
-              "to": 800
-            },
-            {
-              "count": 1,
               "from": 2325,
               "to": 2350
             }
           ],
-          "promoted_count": 3,
-          "promoted_percentage": 75.0,
+          "promoted_count": 2,
+          "promoted_percentage": 66.7,
           "promotion_breakdown": {
-            "premium": 3
+            "premium": 2
           },
           "reactivated_count": 0,
           "refreshed_count": 2,
-          "removed": 0,
-          "timestamp": "2026-10-15 12:35:25"
+          "removed": 1,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 4,
+            "removed": 0
+          },
+          "timestamp": "2026-10-15 16:24:58"
         },
         {
           "added": 0,
-          "change": -1,
+          "change": 0,
           "count": 3,
           "date": "2026-10-16",
           "median_price": null,
@@ -285969,9 +285961,9 @@
           "timestamp": "2026-09-14 13:52:16"
         },
         {
-          "added": 31,
-          "change": 2,
-          "count": 883,
+          "added": 34,
+          "change": -4,
+          "count": 877,
           "date": "2026-09-15",
           "median_price": 950,
           "price_distribution": [
@@ -286066,7 +286058,7 @@
               "to": 825
             },
             {
-              "count": 73,
+              "count": 70,
               "from": 850,
               "to": 875
             },
@@ -286076,7 +286068,7 @@
               "to": 900
             },
             {
-              "count": 88,
+              "count": 87,
               "from": 900,
               "to": 925
             },
@@ -286086,17 +286078,17 @@
               "to": 950
             },
             {
-              "count": 47,
+              "count": 46,
               "from": 950,
               "to": 975
             },
             {
-              "count": 19,
+              "count": 20,
               "from": 975,
               "to": 1000
             },
             {
-              "count": 93,
+              "count": 95,
               "from": 1000,
               "to": 1025
             },
@@ -286111,7 +286103,7 @@
               "to": 1100
             },
             {
-              "count": 58,
+              "count": 59,
               "from": 1100,
               "to": 1125
             },
@@ -286131,7 +286123,7 @@
               "to": 1200
             },
             {
-              "count": 60,
+              "count": 58,
               "from": 1200,
               "to": 1225
             },
@@ -286151,7 +286143,7 @@
               "to": 1300
             },
             {
-              "count": 27,
+              "count": 25,
               "from": 1300,
               "to": 1325
             },
@@ -286166,7 +286158,7 @@
               "to": 1400
             },
             {
-              "count": 14,
+              "count": 13,
               "from": 1400,
               "to": 1425
             },
@@ -286221,7 +286213,7 @@
               "to": 1725
             },
             {
-              "count": 4,
+              "count": 3,
               "from": 1800,
               "to": 1825
             },
@@ -286239,6 +286231,11 @@
               "count": 2,
               "from": 2000,
               "to": 2025
+            },
+            {
+              "count": 1,
+              "from": 2050,
+              "to": 2075
             },
             {
               "count": 1,
@@ -286261,20 +286258,26 @@
               "to": 3025
             }
           ],
-          "promoted_count": 64,
-          "promoted_percentage": 7.2,
+          "promoted_count": 69,
+          "promoted_percentage": 7.9,
           "promotion_breakdown": {
-            "premium": 2,
-            "top_ad": 62
+            "premium": 1,
+            "top_ad": 68
           },
           "reactivated_count": 7,
           "refreshed_count": 105,
-          "removed": 28,
-          "timestamp": "2026-09-15 10:35:47"
+          "removed": 38,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 31,
+            "count": 883,
+            "removed": 28
+          },
+          "timestamp": "2026-09-15 12:36:54"
         },
         {
           "added": 32,
-          "change": -3,
+          "change": 3,
           "count": 880,
           "date": "2026-09-16",
           "median_price": 900,
@@ -288710,9 +288713,9 @@
           "timestamp": "2026-09-23 12:42:42"
         },
         {
-          "added": 32,
-          "change": -4,
-          "count": 903,
+          "added": 39,
+          "change": -10,
+          "count": 897,
           "date": "2026-09-24",
           "median_price": 975,
           "price_distribution": [
@@ -288772,7 +288775,7 @@
               "to": 650
             },
             {
-              "count": 31,
+              "count": 30,
               "from": 650,
               "to": 675
             },
@@ -288782,7 +288785,7 @@
               "to": 700
             },
             {
-              "count": 48,
+              "count": 49,
               "from": 700,
               "to": 725
             },
@@ -288792,7 +288795,7 @@
               "to": 750
             },
             {
-              "count": 48,
+              "count": 47,
               "from": 750,
               "to": 775
             },
@@ -288817,7 +288820,7 @@
               "to": 875
             },
             {
-              "count": 14,
+              "count": 15,
               "from": 875,
               "to": 900
             },
@@ -288832,17 +288835,17 @@
               "to": 950
             },
             {
-              "count": 48,
+              "count": 47,
               "from": 950,
               "to": 975
             },
             {
-              "count": 17,
+              "count": 16,
               "from": 975,
               "to": 1000
             },
             {
-              "count": 93,
+              "count": 89,
               "from": 1000,
               "to": 1025
             },
@@ -288852,7 +288855,7 @@
               "to": 1050
             },
             {
-              "count": 12,
+              "count": 13,
               "from": 1050,
               "to": 1075
             },
@@ -288882,7 +288885,7 @@
               "to": 1200
             },
             {
-              "count": 49,
+              "count": 47,
               "from": 1200,
               "to": 1225
             },
@@ -288897,7 +288900,7 @@
               "to": 1300
             },
             {
-              "count": 27,
+              "count": 28,
               "from": 1300,
               "to": 1325
             },
@@ -289002,19 +289005,25 @@
               "to": 3025
             }
           ],
-          "promoted_count": 82,
-          "promoted_percentage": 9.1,
+          "promoted_count": 78,
+          "promoted_percentage": 8.7,
           "promotion_breakdown": {
-            "top_ad": 82
+            "top_ad": 78
           },
           "reactivated_count": 10,
           "refreshed_count": 111,
-          "removed": 34,
-          "timestamp": "2026-09-24 10:46:25"
+          "removed": 43,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 32,
+            "count": 903,
+            "removed": 34
+          },
+          "timestamp": "2026-09-24 12:41:06"
         },
         {
           "added": 25,
-          "change": -13,
+          "change": -7,
           "count": 890,
           "date": "2026-09-25",
           "median_price": 899,
@@ -292549,9 +292558,9 @@
           "timestamp": "2026-10-06 14:07:31"
         },
         {
-          "added": 8,
-          "change": -26,
-          "count": 777,
+          "added": 13,
+          "change": -33,
+          "count": 770,
           "date": "2026-10-07",
           "median_price": 910,
           "price_distribution": [
@@ -292586,7 +292595,7 @@
               "to": 525
             },
             {
-              "count": 6,
+              "count": 5,
               "from": 550,
               "to": 575
             },
@@ -292606,7 +292615,7 @@
               "to": 650
             },
             {
-              "count": 24,
+              "count": 22,
               "from": 650,
               "to": 675
             },
@@ -292621,7 +292630,7 @@
               "to": 725
             },
             {
-              "count": 3,
+              "count": 2,
               "from": 725,
               "to": 750
             },
@@ -292636,7 +292645,7 @@
               "to": 800
             },
             {
-              "count": 96,
+              "count": 95,
               "from": 800,
               "to": 825
             },
@@ -292686,12 +292695,12 @@
               "to": 1050
             },
             {
-              "count": 8,
+              "count": 9,
               "from": 1050,
               "to": 1075
             },
             {
-              "count": 5,
+              "count": 4,
               "from": 1075,
               "to": 1100
             },
@@ -292716,7 +292725,7 @@
               "to": 1200
             },
             {
-              "count": 44,
+              "count": 43,
               "from": 1200,
               "to": 1225
             },
@@ -292726,7 +292735,7 @@
               "to": 1250
             },
             {
-              "count": 6,
+              "count": 5,
               "from": 1250,
               "to": 1275
             },
@@ -292831,19 +292840,25 @@
               "to": 3025
             }
           ],
-          "promoted_count": 43,
+          "promoted_count": 42,
           "promoted_percentage": 5.5,
           "promotion_breakdown": {
-            "top_ad": 43
+            "top_ad": 42
           },
           "reactivated_count": 7,
           "refreshed_count": 54,
-          "removed": 34,
-          "timestamp": "2026-10-07 10:21:35"
+          "removed": 47,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 8,
+            "count": 777,
+            "removed": 34
+          },
+          "timestamp": "2026-10-07 14:24:06"
         },
         {
           "added": 25,
-          "change": -24,
+          "change": -17,
           "count": 753,
           "date": "2026-10-08",
           "median_price": null,
@@ -293408,9 +293423,9 @@
           "timestamp": "2026-10-09 14:18:36"
         },
         {
-          "added": 8,
-          "change": -5,
-          "count": 735,
+          "added": 9,
+          "change": -12,
+          "count": 728,
           "date": "2026-10-10",
           "median_price": 850,
           "price_distribution": [
@@ -293490,7 +293505,7 @@
               "to": 750
             },
             {
-              "count": 45,
+              "count": 44,
               "from": 750,
               "to": 775
             },
@@ -293500,7 +293515,7 @@
               "to": 800
             },
             {
-              "count": 93,
+              "count": 91,
               "from": 800,
               "to": 825
             },
@@ -293515,12 +293530,12 @@
               "to": 875
             },
             {
-              "count": 14,
+              "count": 13,
               "from": 875,
               "to": 900
             },
             {
-              "count": 78,
+              "count": 77,
               "from": 900,
               "to": 925
             },
@@ -293540,7 +293555,7 @@
               "to": 1000
             },
             {
-              "count": 82,
+              "count": 79,
               "from": 1000,
               "to": 1025
             },
@@ -293620,7 +293635,7 @@
               "to": 1500
             },
             {
-              "count": 11,
+              "count": 12,
               "from": 1500,
               "to": 1525
             },
@@ -293685,19 +293700,25 @@
               "to": 2925
             }
           ],
-          "promoted_count": 38,
-          "promoted_percentage": 5.2,
+          "promoted_count": 39,
+          "promoted_percentage": 5.4,
           "promotion_breakdown": {
-            "top_ad": 38
+            "top_ad": 39
           },
           "reactivated_count": 3,
           "refreshed_count": 40,
-          "removed": 15,
-          "timestamp": "2026-10-10 11:21:10"
+          "removed": 22,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 8,
+            "count": 735,
+            "removed": 15
+          },
+          "timestamp": "2026-10-10 13:31:36"
         },
         {
           "added": 18,
-          "change": -27,
+          "change": -20,
           "count": 708,
           "date": "2026-10-11",
           "median_price": 1150,
@@ -294868,9 +294889,9 @@
           "timestamp": "2026-10-14 12:50:10"
         },
         {
-          "added": 11,
-          "change": -11,
-          "count": 684,
+          "added": 12,
+          "change": -15,
+          "count": 680,
           "date": "2026-10-15",
           "median_price": 1000,
           "price_distribution": [
@@ -294930,7 +294951,7 @@
               "to": 650
             },
             {
-              "count": 21,
+              "count": 20,
               "from": 650,
               "to": 675
             },
@@ -294955,12 +294976,12 @@
               "to": 775
             },
             {
-              "count": 11,
+              "count": 10,
               "from": 775,
               "to": 800
             },
             {
-              "count": 79,
+              "count": 78,
               "from": 800,
               "to": 825
             },
@@ -294970,7 +294991,7 @@
               "to": 850
             },
             {
-              "count": 57,
+              "count": 56,
               "from": 850,
               "to": 875
             },
@@ -294990,12 +295011,12 @@
               "to": 950
             },
             {
-              "count": 27,
+              "count": 26,
               "from": 950,
               "to": 975
             },
             {
-              "count": 7,
+              "count": 8,
               "from": 975,
               "to": 1000
             },
@@ -295020,7 +295041,7 @@
               "to": 1125
             },
             {
-              "count": 10,
+              "count": 9,
               "from": 1150,
               "to": 1175
             },
@@ -295030,7 +295051,7 @@
               "to": 1200
             },
             {
-              "count": 37,
+              "count": 38,
               "from": 1200,
               "to": 1225
             },
@@ -295085,7 +295106,12 @@
               "to": 1625
             },
             {
-              "count": 4,
+              "count": 2,
+              "from": 1650,
+              "to": 1675
+            },
+            {
+              "count": 2,
               "from": 1675,
               "to": 1700
             },
@@ -295150,19 +295176,25 @@
               "to": 3025
             }
           ],
-          "promoted_count": 37,
-          "promoted_percentage": 5.4,
+          "promoted_count": 40,
+          "promoted_percentage": 5.9,
           "promotion_breakdown": {
-            "top_ad": 37
+            "top_ad": 40
           },
           "reactivated_count": 7,
           "refreshed_count": 60,
-          "removed": 24,
-          "timestamp": "2026-10-15 12:35:25"
+          "removed": 29,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 11,
+            "count": 684,
+            "removed": 24
+          },
+          "timestamp": "2026-10-15 16:24:58"
         },
         {
           "added": 7,
-          "change": -20,
+          "change": -16,
           "count": 664,
           "date": "2026-10-16",
           "median_price": 900,
@@ -295460,8 +295492,8 @@
         },
         {
           "added": 8,
-          "change": -19,
-          "count": 645,
+          "change": -20,
+          "count": 644,
           "date": "2026-10-17",
           "median_price": 985,
           "price_distribution": [
@@ -295571,7 +295603,7 @@
               "to": 900
             },
             {
-              "count": 58,
+              "count": 57,
               "from": 900,
               "to": 925
             },
@@ -295746,19 +295778,25 @@
               "to": 3025
             }
           ],
-          "promoted_count": 40,
-          "promoted_percentage": 6.2,
+          "promoted_count": 43,
+          "promoted_percentage": 6.7,
           "promotion_breakdown": {
-            "top_ad": 40
+            "top_ad": 43
           },
           "reactivated_count": 4,
           "refreshed_count": 33,
           "removed": 27,
-          "timestamp": "2026-10-17 11:07:24"
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 8,
+            "count": 645,
+            "removed": 27
+          },
+          "timestamp": "2026-10-17 11:32:29"
         },
         {
           "added": 11,
-          "change": -20,
+          "change": -19,
           "count": 625,
           "date": "2026-10-18",
           "median_price": 855,
@@ -297430,9 +297468,9 @@
           "timestamp": "2026-10-23 12:33:42"
         },
         {
-          "added": 9,
-          "change": -9,
-          "count": 561,
+          "added": 10,
+          "change": -12,
+          "count": 558,
           "date": "2026-10-24",
           "median_price": 1000,
           "price_distribution": [
@@ -297502,7 +297540,7 @@
               "to": 700
             },
             {
-              "count": 43,
+              "count": 42,
               "from": 700,
               "to": 725
             },
@@ -297522,7 +297560,7 @@
               "to": 800
             },
             {
-              "count": 70,
+              "count": 69,
               "from": 800,
               "to": 825
             },
@@ -297542,7 +297580,7 @@
               "to": 900
             },
             {
-              "count": 48,
+              "count": 47,
               "from": 900,
               "to": 925
             },
@@ -297562,7 +297600,7 @@
               "to": 1000
             },
             {
-              "count": 59,
+              "count": 60,
               "from": 1000,
               "to": 1025
             },
@@ -297612,7 +297650,7 @@
               "to": 1325
             },
             {
-              "count": 7,
+              "count": 6,
               "from": 1350,
               "to": 1375
             },
@@ -297625,6 +297663,11 @@
               "count": 3,
               "from": 1400,
               "to": 1425
+            },
+            {
+              "count": 1,
+              "from": 1450,
+              "to": 1475
             },
             {
               "count": 1,
@@ -297647,7 +297690,7 @@
               "to": 1625
             },
             {
-              "count": 3,
+              "count": 2,
               "from": 1700,
               "to": 1725
             },
@@ -297682,19 +297725,25 @@
               "to": 3025
             }
           ],
-          "promoted_count": 25,
-          "promoted_percentage": 4.5,
+          "promoted_count": 29,
+          "promoted_percentage": 5.2,
           "promotion_breakdown": {
-            "top_ad": 25
+            "top_ad": 29
           },
           "reactivated_count": 3,
           "refreshed_count": 24,
-          "removed": 17,
-          "timestamp": "2026-10-24 10:20:58"
+          "removed": 21,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 9,
+            "count": 561,
+            "removed": 17
+          },
+          "timestamp": "2026-10-24 11:56:37"
         },
         {
           "added": 20,
-          "change": -8,
+          "change": -5,
           "count": 553,
           "date": "2026-10-25",
           "median_price": 975,
@@ -302342,9 +302391,9 @@
           "timestamp": "2026-11-11 18:18:36"
         },
         {
-          "added": 7,
-          "change": -15,
-          "count": 447,
+          "added": 9,
+          "change": -17,
+          "count": 445,
           "date": "2026-11-12",
           "median_price": 900,
           "price_distribution": [
@@ -302374,7 +302423,7 @@
               "to": 475
             },
             {
-              "count": 5,
+              "count": 4,
               "from": 500,
               "to": 525
             },
@@ -302414,7 +302463,7 @@
               "to": 700
             },
             {
-              "count": 34,
+              "count": 35,
               "from": 700,
               "to": 725
             },
@@ -302444,7 +302493,7 @@
               "to": 850
             },
             {
-              "count": 36,
+              "count": 34,
               "from": 850,
               "to": 875
             },
@@ -302464,7 +302513,7 @@
               "to": 950
             },
             {
-              "count": 23,
+              "count": 22,
               "from": 950,
               "to": 975
             },
@@ -302499,7 +302548,7 @@
               "to": 1175
             },
             {
-              "count": 21,
+              "count": 22,
               "from": 1200,
               "to": 1225
             },
@@ -302589,19 +302638,25 @@
               "to": 2825
             }
           ],
-          "promoted_count": 13,
-          "promoted_percentage": 2.9,
+          "promoted_count": 17,
+          "promoted_percentage": 3.8,
           "promotion_breakdown": {
-            "top_ad": 13
+            "top_ad": 17
           },
           "reactivated_count": 4,
           "refreshed_count": 26,
-          "removed": 23,
-          "timestamp": "2026-11-12 14:19:52"
+          "removed": 25,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 7,
+            "count": 447,
+            "removed": 23
+          },
+          "timestamp": "2026-11-12 15:54:59"
         },
         {
           "added": 15,
-          "change": -4,
+          "change": -2,
           "count": 443,
           "date": "2026-11-13",
           "median_price": 1000,
@@ -308256,9 +308311,9 @@
           "timestamp": "2026-12-05 16:16:54"
         },
         {
-          "added": 4,
-          "change": -7,
-          "count": 405,
+          "added": 6,
+          "change": -9,
+          "count": 403,
           "date": "2026-12-06",
           "median_price": 775,
           "price_distribution": [
@@ -308333,7 +308388,7 @@
               "to": 800
             },
             {
-              "count": 42,
+              "count": 40,
               "from": 800,
               "to": 825
             },
@@ -308358,7 +308413,7 @@
               "to": 925
             },
             {
-              "count": 16,
+              "count": 17,
               "from": 950,
               "to": 975
             },
@@ -308408,7 +308463,7 @@
               "to": 1250
             },
             {
-              "count": 7,
+              "count": 6,
               "from": 1250,
               "to": 1275
             },
@@ -308493,19 +308548,25 @@
               "to": 2825
             }
           ],
-          "promoted_count": 21,
-          "promoted_percentage": 5.2,
+          "promoted_count": 20,
+          "promoted_percentage": 5.0,
           "promotion_breakdown": {
-            "top_ad": 21
+            "top_ad": 20
           },
           "reactivated_count": 3,
           "refreshed_count": 29,
-          "removed": 11,
-          "timestamp": "2026-12-06 11:49:40"
+          "removed": 15,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 4,
+            "count": 405,
+            "removed": 11
+          },
+          "timestamp": "2026-12-06 16:17:33"
         },
         {
           "added": 22,
-          "change": 8,
+          "change": 10,
           "count": 413,
           "date": "2026-12-07",
           "median_price": 975,
@@ -308752,9 +308813,9 @@
           "timestamp": "2026-12-07 20:44:50"
         },
         {
-          "added": 0,
-          "change": 2,
-          "count": 415,
+          "added": 6,
+          "change": -2,
+          "count": 411,
           "date": "2026-12-08",
           "median_price": null,
           "price_distribution": [
@@ -308769,7 +308830,7 @@
               "to": 425
             },
             {
-              "count": 1,
+              "count": 2,
               "from": 475,
               "to": 500
             },
@@ -308794,7 +308855,7 @@
               "to": 600
             },
             {
-              "count": 11,
+              "count": 12,
               "from": 600,
               "to": 625
             },
@@ -308819,7 +308880,7 @@
               "to": 750
             },
             {
-              "count": 22,
+              "count": 23,
               "from": 750,
               "to": 775
             },
@@ -308829,7 +308890,7 @@
               "to": 800
             },
             {
-              "count": 39,
+              "count": 37,
               "from": 800,
               "to": 825
             },
@@ -308849,12 +308910,12 @@
               "to": 900
             },
             {
-              "count": 44,
+              "count": 46,
               "from": 900,
               "to": 925
             },
             {
-              "count": 18,
+              "count": 17,
               "from": 950,
               "to": 975
             },
@@ -308864,12 +308925,12 @@
               "to": 1000
             },
             {
-              "count": 48,
+              "count": 44,
               "from": 1000,
               "to": 1025
             },
             {
-              "count": 6,
+              "count": 5,
               "from": 1050,
               "to": 1075
             },
@@ -308879,7 +308940,7 @@
               "to": 1100
             },
             {
-              "count": 24,
+              "count": 22,
               "from": 1100,
               "to": 1125
             },
@@ -308889,12 +308950,12 @@
               "to": 1150
             },
             {
-              "count": 7,
+              "count": 6,
               "from": 1150,
               "to": 1175
             },
             {
-              "count": 27,
+              "count": 29,
               "from": 1200,
               "to": 1225
             },
@@ -308914,12 +308975,12 @@
               "to": 1300
             },
             {
-              "count": 10,
+              "count": 9,
               "from": 1300,
               "to": 1325
             },
             {
-              "count": 1,
+              "count": 2,
               "from": 1325,
               "to": 1350
             },
@@ -308989,19 +309050,25 @@
               "to": 2825
             }
           ],
-          "promoted_count": 22,
-          "promoted_percentage": 5.3,
+          "promoted_count": 23,
+          "promoted_percentage": 5.6,
           "promotion_breakdown": {
-            "top_ad": 22
+            "top_ad": 23
           },
           "reactivated_count": 4,
           "refreshed_count": 35,
-          "removed": 0,
-          "timestamp": "2026-12-08 00:16:20"
+          "removed": 11,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 415,
+            "removed": 0
+          },
+          "timestamp": "2026-12-08 19:27:03"
         },
         {
           "added": 13,
-          "change": -10,
+          "change": -6,
           "count": 405,
           "date": "2026-12-09",
           "median_price": 900,
@@ -309253,263 +309320,10 @@
           "timestamp": "2026-12-09 22:16:11"
         },
         {
-          "added": 0,
-          "change": 0,
-          "count": 405,
-          "date": "2026-12-10",
-          "median_price": null,
-          "price_distribution": [
-            {
-              "count": 1,
-              "from": 0,
-              "to": 25
-            },
-            {
-              "count": 1,
-              "from": 400,
-              "to": 425
-            },
-            {
-              "count": 2,
-              "from": 475,
-              "to": 500
-            },
-            {
-              "count": 3,
-              "from": 500,
-              "to": 525
-            },
-            {
-              "count": 1,
-              "from": 525,
-              "to": 550
-            },
-            {
-              "count": 1,
-              "from": 550,
-              "to": 575
-            },
-            {
-              "count": 4,
-              "from": 575,
-              "to": 600
-            },
-            {
-              "count": 11,
-              "from": 600,
-              "to": 625
-            },
-            {
-              "count": 1,
-              "from": 625,
-              "to": 650
-            },
-            {
-              "count": 14,
-              "from": 650,
-              "to": 675
-            },
-            {
-              "count": 7,
-              "from": 675,
-              "to": 700
-            },
-            {
-              "count": 38,
-              "from": 700,
-              "to": 725
-            },
-            {
-              "count": 1,
-              "from": 725,
-              "to": 750
-            },
-            {
-              "count": 24,
-              "from": 750,
-              "to": 775
-            },
-            {
-              "count": 8,
-              "from": 775,
-              "to": 800
-            },
-            {
-              "count": 37,
-              "from": 800,
-              "to": 825
-            },
-            {
-              "count": 2,
-              "from": 825,
-              "to": 850
-            },
-            {
-              "count": 24,
-              "from": 850,
-              "to": 875
-            },
-            {
-              "count": 12,
-              "from": 875,
-              "to": 900
-            },
-            {
-              "count": 43,
-              "from": 900,
-              "to": 925
-            },
-            {
-              "count": 16,
-              "from": 950,
-              "to": 975
-            },
-            {
-              "count": 2,
-              "from": 975,
-              "to": 1000
-            },
-            {
-              "count": 43,
-              "from": 1000,
-              "to": 1025
-            },
-            {
-              "count": 4,
-              "from": 1050,
-              "to": 1075
-            },
-            {
-              "count": 2,
-              "from": 1075,
-              "to": 1100
-            },
-            {
-              "count": 24,
-              "from": 1100,
-              "to": 1125
-            },
-            {
-              "count": 1,
-              "from": 1125,
-              "to": 1150
-            },
-            {
-              "count": 7,
-              "from": 1150,
-              "to": 1175
-            },
-            {
-              "count": 26,
-              "from": 1200,
-              "to": 1225
-            },
-            {
-              "count": 1,
-              "from": 1225,
-              "to": 1250
-            },
-            {
-              "count": 6,
-              "from": 1250,
-              "to": 1275
-            },
-            {
-              "count": 2,
-              "from": 1275,
-              "to": 1300
-            },
-            {
-              "count": 7,
-              "from": 1300,
-              "to": 1325
-            },
-            {
-              "count": 2,
-              "from": 1325,
-              "to": 1350
-            },
-            {
-              "count": 4,
-              "from": 1350,
-              "to": 1375
-            },
-            {
-              "count": 1,
-              "from": 1375,
-              "to": 1400
-            },
-            {
-              "count": 6,
-              "from": 1400,
-              "to": 1425
-            },
-            {
-              "count": 1,
-              "from": 1425,
-              "to": 1450
-            },
-            {
-              "count": 6,
-              "from": 1500,
-              "to": 1525
-            },
-            {
-              "count": 1,
-              "from": 1550,
-              "to": 1575
-            },
-            {
-              "count": 1,
-              "from": 1600,
-              "to": 1625
-            },
-            {
-              "count": 1,
-              "from": 1700,
-              "to": 1725
-            },
-            {
-              "count": 1,
-              "from": 1775,
-              "to": 1800
-            },
-            {
-              "count": 1,
-              "from": 1975,
-              "to": 2000
-            },
-            {
-              "count": 2,
-              "from": 2200,
-              "to": 2225
-            },
-            {
-              "count": 1,
-              "from": 2500,
-              "to": 2525
-            },
-            {
-              "count": 1,
-              "from": 2800,
-              "to": 2825
-            }
-          ],
-          "promoted_count": 28,
-          "promoted_percentage": 6.9,
-          "promotion_breakdown": {
-            "top_ad": 28
-          },
-          "reactivated_count": 3,
-          "refreshed_count": 32,
-          "removed": 0,
-          "timestamp": "2026-12-10 01:14:30"
-        },
-        {
-          "added": 0,
+          "added": 8,
           "change": -12,
           "count": 393,
-          "date": "2026-12-11",
+          "date": "2026-12-10",
           "median_price": null,
           "price_distribution": [
             {
@@ -309758,19 +309572,289 @@
               "to": 2925
             }
           ],
-          "promoted_count": 21,
-          "promoted_percentage": 5.3,
+          "promoted_count": 15,
+          "promoted_percentage": 3.8,
           "promotion_breakdown": {
-            "top_ad": 21
+            "top_ad": 15
+          },
+          "reactivated_count": 3,
+          "refreshed_count": 32,
+          "removed": 20,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 405,
+            "removed": 0
+          },
+          "timestamp": "2026-12-10 23:57:10"
+        },
+        {
+          "added": 9,
+          "change": -1,
+          "count": 392,
+          "date": "2026-12-11",
+          "median_price": null,
+          "price_distribution": [
+            {
+              "count": 1,
+              "from": 0,
+              "to": 25
+            },
+            {
+              "count": 1,
+              "from": 400,
+              "to": 425
+            },
+            {
+              "count": 2,
+              "from": 475,
+              "to": 500
+            },
+            {
+              "count": 3,
+              "from": 500,
+              "to": 525
+            },
+            {
+              "count": 1,
+              "from": 525,
+              "to": 550
+            },
+            {
+              "count": 1,
+              "from": 550,
+              "to": 575
+            },
+            {
+              "count": 4,
+              "from": 575,
+              "to": 600
+            },
+            {
+              "count": 11,
+              "from": 600,
+              "to": 625
+            },
+            {
+              "count": 4,
+              "from": 625,
+              "to": 650
+            },
+            {
+              "count": 13,
+              "from": 650,
+              "to": 675
+            },
+            {
+              "count": 6,
+              "from": 675,
+              "to": 700
+            },
+            {
+              "count": 34,
+              "from": 700,
+              "to": 725
+            },
+            {
+              "count": 1,
+              "from": 725,
+              "to": 750
+            },
+            {
+              "count": 22,
+              "from": 750,
+              "to": 775
+            },
+            {
+              "count": 7,
+              "from": 775,
+              "to": 800
+            },
+            {
+              "count": 34,
+              "from": 800,
+              "to": 825
+            },
+            {
+              "count": 2,
+              "from": 825,
+              "to": 850
+            },
+            {
+              "count": 25,
+              "from": 850,
+              "to": 875
+            },
+            {
+              "count": 14,
+              "from": 875,
+              "to": 900
+            },
+            {
+              "count": 44,
+              "from": 900,
+              "to": 925
+            },
+            {
+              "count": 14,
+              "from": 950,
+              "to": 975
+            },
+            {
+              "count": 3,
+              "from": 975,
+              "to": 1000
+            },
+            {
+              "count": 40,
+              "from": 1000,
+              "to": 1025
+            },
+            {
+              "count": 4,
+              "from": 1050,
+              "to": 1075
+            },
+            {
+              "count": 1,
+              "from": 1075,
+              "to": 1100
+            },
+            {
+              "count": 24,
+              "from": 1100,
+              "to": 1125
+            },
+            {
+              "count": 1,
+              "from": 1125,
+              "to": 1150
+            },
+            {
+              "count": 7,
+              "from": 1150,
+              "to": 1175
+            },
+            {
+              "count": 1,
+              "from": 1175,
+              "to": 1200
+            },
+            {
+              "count": 26,
+              "from": 1200,
+              "to": 1225
+            },
+            {
+              "count": 1,
+              "from": 1225,
+              "to": 1250
+            },
+            {
+              "count": 6,
+              "from": 1250,
+              "to": 1275
+            },
+            {
+              "count": 1,
+              "from": 1275,
+              "to": 1300
+            },
+            {
+              "count": 6,
+              "from": 1300,
+              "to": 1325
+            },
+            {
+              "count": 1,
+              "from": 1325,
+              "to": 1350
+            },
+            {
+              "count": 4,
+              "from": 1350,
+              "to": 1375
+            },
+            {
+              "count": 1,
+              "from": 1375,
+              "to": 1400
+            },
+            {
+              "count": 6,
+              "from": 1400,
+              "to": 1425
+            },
+            {
+              "count": 1,
+              "from": 1425,
+              "to": 1450
+            },
+            {
+              "count": 5,
+              "from": 1500,
+              "to": 1525
+            },
+            {
+              "count": 1,
+              "from": 1550,
+              "to": 1575
+            },
+            {
+              "count": 1,
+              "from": 1600,
+              "to": 1625
+            },
+            {
+              "count": 1,
+              "from": 1700,
+              "to": 1725
+            },
+            {
+              "count": 1,
+              "from": 1775,
+              "to": 1800
+            },
+            {
+              "count": 2,
+              "from": 2200,
+              "to": 2225
+            },
+            {
+              "count": 1,
+              "from": 2500,
+              "to": 2525
+            },
+            {
+              "count": 1,
+              "from": 2800,
+              "to": 2825
+            },
+            {
+              "count": 1,
+              "from": 2900,
+              "to": 2925
+            }
+          ],
+          "promoted_count": 23,
+          "promoted_percentage": 5.9,
+          "promotion_breakdown": {
+            "top_ad": 23
           },
           "reactivated_count": 7,
           "refreshed_count": 30,
-          "removed": 0,
-          "timestamp": "2026-12-11 04:02:34"
+          "removed": 10,
+          "rescan_corrected": true,
+          "rescan_original": {
+            "added": 0,
+            "count": 393,
+            "removed": 0
+          },
+          "timestamp": "2026-12-11 22:24:00"
         },
         {
           "added": 0,
-          "change": -1,
+          "change": 0,
           "count": 392,
           "date": "2026-12-12",
           "median_price": null,
