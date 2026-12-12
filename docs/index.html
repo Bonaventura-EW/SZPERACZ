@@ -497,6 +497,32 @@ body {
   letter-spacing: 0.5px;
 }
 
+.promo-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.promo-breakdown:empty { display: none; }
+.promo-breakdown-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 4px;
+}
+.promo-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.promo-chip b { font-family: var(--font-display); }
+
 .detail-stat.promoted-stat {
   background: var(--accent-glow);
   border: 1px solid var(--accent);
@@ -1197,6 +1223,7 @@ input[type=range].day-slider::-moz-range-thumb {
       <button class="detail-close" onclick="closeDetail()">✕</button>
     </div>
     <div class="detail-stats" id="detailStats"></div>
+    <div class="promo-breakdown" id="detailPromoBreakdown"></div>
     <!-- Price Histogram -->
     <div class="price-hist-section">
       <div class="price-hist-header">
@@ -1557,14 +1584,15 @@ function renderDetail(key) {
   const promotedCount = listings.filter(l => l.is_promoted).length;
   const promotedPct = count > 0 ? Math.round(promotedCount / count * 100) : 0;
   
-  // Promotion breakdown
+  // Promotion breakdown — rodzaj + czas trwania (np. „Wyróżnienie 7 dni")
   const promoBreakdown = {};
   listings.forEach(l => {
     if (l.is_promoted) {
-      const type = l.promotion_type || 'unknown';
-      promoBreakdown[type] = (promoBreakdown[type] || 0) + 1;
+      const label = promoLabel(l);
+      promoBreakdown[label] = (promoBreakdown[label] || 0) + 1;
     }
   });
+  renderPromoBreakdown(listings, promoBreakdown);
   
   const promoTypesCount = Object.keys(promoBreakdown).length;
 
@@ -2320,7 +2348,7 @@ function renderListings(key, tab) {
           <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
           <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
         </svg>
-        <span class="refresh-tooltip">Odświeżono: ${escapeHtml(l.refreshed)}</span>
+        <span class="refresh-tooltip">Odświeżono: ${escapeHtml(l.refreshed)}${lastRefreshKind(l) ? '<br>' + REFRESH_KINDS[lastRefreshKind(l)].icon + ' ' + REFRESH_KINDS[lastRefreshKind(l)].name : ''}</span>
       </span>` : '';
 
     let reactivationIcon = '';
@@ -2350,19 +2378,8 @@ function renderListings(key, tab) {
         <!-- NEW: Promoted badge -->
         <td style="text-align:center;">
           ${l.is_promoted ? `
-            <span style="font-size:16px;cursor:default;" title="${
-              l.promotion_type === 'top_ad' ? 'Wyróżnione na górze listy' :
-              l.promotion_type === 'pushup' ? 'Podbite jednorazowo na górę' :
-              l.promotion_type === 'highlight' ? 'Podświetlone tło' :
-              l.promotion_type === 'urgent' ? 'Oznaczone jako pilne' :
-              l.promotion_type === 'premium' ? 'Pakiet Premium (rozbudowana strona ogłoszenia)' :
-              l.promotion_type || 'Promowane'
-            }${l.promoted_days_current ? ' · ' + l.promoted_days_current + ' dni' : ''}${l.promoted_sessions_count > 1 ? ' · sesja #' + l.promoted_sessions_count : ''}">
-              ${l.promotion_type === 'top_ad' ? '🔝' :
-                l.promotion_type === 'pushup' ? '⬆️' :
-                l.promotion_type === 'highlight' ? '✨' :
-                l.promotion_type === 'urgent' ? '🔥' :
-                l.promotion_type === 'premium' ? '💎' : '🎯'}
+            <span style="font-size:16px;cursor:default;white-space:nowrap;" title="${escapeHtml(promoTooltip(l))}${l.promoted_days_current ? ' · trwa ' + l.promoted_days_current + ' dni' : ''}${l.promoted_sessions_count > 1 ? ' · sesja #' + l.promoted_sessions_count : ''}">
+              ${(PROMO_TYPES[l.promotion_type] || {}).icon || '🎯'}${l.promotion_days ? `<sup style="font-size:10px;font-weight:700;">${l.promotion_days}d</sup>` : ''}
             </span>
           ` : '<span style="color:var(--text-muted);font-size:12px;">—</span>'}
         </td>
@@ -2523,6 +2540,64 @@ function showToast(message, type = 'info') {
 }
 
 // ─── Utils ──────────────────────────────────────────────
+
+// ═══ Rodzaje promocji i odświeżeń (dane z API OLX, od 2026-12-12) ═══
+const PROMO_TYPES = {
+  top_ad:    { icon: '🔝', name: 'Wyróżnienie', desc: 'Wyróżnione na górze listy' },
+  homepage:  { icon: '🏠', name: 'Strona główna', desc: 'Na stronie głównej OLX' },
+  highlight: { icon: '✨', name: 'Podświetlenie', desc: 'Podświetlone tło' },
+  urgent:    { icon: '🔥', name: 'Pilne', desc: 'Oznaczone jako pilne' },
+  // Typy ze starej klasyfikacji (przed 2026-12-12) — mogą zostać w archiwum:
+  premium:   { icon: '💎', name: 'Premium (stara klasyfikacja)', desc: 'Płatny wygląd strony ogłoszenia' },
+  pushup:    { icon: '⬆️', name: 'Podbicie (stara klasyfikacja)', desc: 'Jednorazowe podbicie na górę' },
+};
+const REFRESH_KINDS = {
+  paid: { icon: '💰', name: 'płatne podbicie' },
+  auto: { icon: '🔁', name: 'auto-odświeżanie z pakietu' },
+  free: { icon: '🆓', name: 'bez płatnego podbicia (np. przedłużenie)' },
+};
+
+function promoLabel(l) {
+  const t = PROMO_TYPES[l.promotion_type];
+  const name = t ? t.name : (l.promotion_type || 'Promowane');
+  return l.promotion_days ? `${name} ${l.promotion_days} dni` : name;
+}
+
+function promoTooltip(l) {
+  const t = PROMO_TYPES[l.promotion_type];
+  const parts = [t ? t.desc : (l.promotion_type || 'Promowane')];
+  if (l.promotion_days) parts.push(`wykupione na ${l.promotion_days} dni`);
+  if (l.promotion_package) parts.push(`pakiet ${l.promotion_package}`);
+  const extra = (l.promotion_products || []).filter(p => /^homepage/.test(p) && l.promotion_type !== 'homepage');
+  if (extra.length) parts.push('+ strona główna');
+  if ((l.promotion_products || []).includes('pushup_automatic')) parts.push('+ auto-odświeżanie');
+  return parts.join(' · ');
+}
+
+function lastRefreshKind(l) {
+  const h = l.refresh_history || [];
+  for (let i = h.length - 1; i >= 0; i--) if (h[i].kind) return h[i].kind;
+  return null;
+}
+
+function renderPromoBreakdown(listings, promoBreakdown) {
+  const el = document.getElementById('detailPromoBreakdown');
+  if (!el) return;
+  const promoChips = Object.entries(promoBreakdown)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `<span class="promo-chip">${escapeHtml(k)}: <b>${v}</b></span>`).join('');
+  // Odświeżenia z ostatnich 7 dni wg rodzaju (tylko eventy z rozpoznanym rodzajem)
+  const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const kinds = {};
+  listings.forEach(l => (l.refresh_history || []).forEach(h => {
+    if (h.kind && String(h.refreshed_at || '') >= since) kinds[h.kind] = (kinds[h.kind] || 0) + 1;
+  }));
+  const refreshChips = Object.keys(REFRESH_KINDS).filter(k => kinds[k])
+    .map(k => `<span class="promo-chip">${REFRESH_KINDS[k].icon} ${REFRESH_KINDS[k].name}: <b>${kinds[k]}</b></span>`).join('');
+  el.innerHTML =
+    (promoChips ? `<span class="promo-breakdown-title">🎯 Rodzaje promocji</span>${promoChips}` : '') +
+    (refreshChips ? `<span class="promo-breakdown-title" style="margin-left:12px">🔄 Odświeżenia (7 dni)</span>${refreshChips}` : '');
+}
 
 function escapeHtml(str) {
   const div = document.createElement('div');

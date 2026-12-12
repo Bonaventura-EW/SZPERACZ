@@ -13,6 +13,50 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.0.0/).
 
 ---
 
+## [2026-12-12] - 🎯 Kategoria przez API OLX + rodzaje promocji i odświeżeń
+
+### Problem
+- Kategorię „Wszystkie pokoje" skanował Playwright: ~80 s, gubił 1–2 ogłoszenia na skan
+  (392/394) i podatny na dławienie przeglądarki (incydent 2026-09-12). Widział tylko
+  promocję `top_ad` (17 z ~40 promowanych) i nie znał dat publikacji/odświeżeń.
+- Stare mapowanie promocji (`promotion_dict_to_fields`) liczyło flagę `premium_ad_page` jako
+  promocję „premium". To tylko płatny WYGLĄD strony ogłoszenia (`ad_page_customized`), bez
+  wpływu na widoczność — mzuri miało 72/73 „promowanych", faktycznie 0. Płatne odświeżenie
+  (`pushup`) też było liczone jako promocja.
+- Nie dało się odróżnić ogłoszenia promowanego np. 7 dni od zwykłego odświeżonego.
+
+### Weryfikacja (przed zmianą)
+Dwa równoległe przebiegi Playwright vs API dla Lublina: API 394/394 (= licznik OLX) w 4–9 s,
+Playwright 392/394 w 79–87 s; 392 wspólne, ceny i tytuły 1:1. Klasyfikacja odświeżeń
+sprawdzona na 431 ogłoszeniach: „płatne" w 149/160 przypadkach nie przesuwa ważności
+ogłoszenia (pushup), „bez płatnego podbicia" to głównie przedłużenie (`valid_to` = +30 dni).
+
+### Changed 🔧
+- `PROFILES["wszystkie_pokoje"]["api_params"]` = `category_id=11`, `city_id=10119`;
+  `scrape_category_via_api()` + wspólne `_scrape_offers_api()` (też dla profili użytkowników).
+  Playwright zostaje jako fallback, gdy API kategorii podniesie wyjątek.
+- API wstawia ogłoszenia promowane na każdą stronę — paginacja i liczenie po unikalnych ID.
+- `classify_api_promotion()` (z `promotions_applied`): `promotion_type` = `top_ad`/`homepage`
+  (+ `highlight`/`urgent`), nowe pola `promotion_days` (3/7/30), `promotion_package`
+  (basic/optimum/premium), `promotion_products`, `pushup_time`.
+- `refresh_history[].kind` = `paid` (jednorazowe podbicie) / `auto` (z pakietu) / `free`;
+  `daily_counts[].refreshed_{paid,auto,free}_count`; `promotion_breakdown` po kluczu
+  `top_ad_7d`, `homepage_7d`, ...
+- Zmiana produktu bez przerwy (np. topad7 → topad30) zamyka sesję promocji i otwiera nową.
+- Dashboard: pasek „🎯 Rodzaje promocji" i „🔄 Odświeżenia (7 dni)" w panelu profilu, badge
+  z czasem promocji (`🔝30d`), rodzaj odświeżenia w tooltipie.
+
+### Migracja / skutki w danych ⚠️
+- **% promowanych spada skokowo** od 2026-12-12 (mzuri ~100% → 0%, kategoria: wyłącznie
+  realne wyróżnienia) — to korekta klasyfikacji, nie zmiana rynku. Stare sesje „premium"/
+  „pushup" są zamykane po cichu (bez wpisu do `promotion_history`), historia sprzed zmiany
+  zostaje bez zmian.
+- Przy pierwszym skanie przez API nie powstają odświeżenia wstecz: data z API starsza niż
+  poprzedni skan to uzupełnienie danych, nie event (bez tej reguły ~100 fałszywych eventów).
+- `url` ogłoszeń kategorii traci sufiks `?search_reason=...` (jednorazowy diff).
+
+---
+
 ## [2026-11-19] - 🔧 scan.yml: kolejkowanie skanów i push z rebase
 
 ### Problem

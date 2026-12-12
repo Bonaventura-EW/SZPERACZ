@@ -31,6 +31,11 @@ PROFILES = {
         "url": "https://www.olx.pl/nieruchomosci/stancje-pokoje/lublin/",
         "label": "Wszystkie pokoje w Lublinie",
         "is_category": True,
+        # Skan kategorii przez API OLX (od 2026-12-12) — te same ogłoszenia co strona
+        # kategorii (zweryfikowane: 394/394 vs 392/394 z Playwrighta, ceny 1:1),
+        # ~10x szybciej i z pełną informacją o promocjach. Playwright zostaje
+        # jako fallback, gdy API zawiedzie. 11 = stancje-pokoje, 10119 = Lublin.
+        "api_params": {"category_id": 11, "city_id": 10119},
     },
     "pokojewlublinie": {
         "url": "https://www.olx.pl/oferty/uzytkownik/3cxbz/",
@@ -574,6 +579,106 @@ def promotion_dict_to_fields(promotion: dict) -> dict:
         return {"is_promoted": True, "promotion_type": opt}
 
     return {"is_promoted": False, "promotion_type": None}
+
+
+_TOPAD_RE = re.compile(r"^topad(\d+)$")
+_HOMEPAGE_RE = re.compile(r"^homepage(\d+)$")
+_PROMOTED_AD_RE = re.compile(r"^promoted_ad_(\d+)$")
+
+
+def classify_api_promotion(ad: dict) -> dict:
+    """
+    Rodzaj promocji ogłoszenia z API OLX (od 2026-12-12).
+
+    Źródłem prawdy jest `promotions_applied` — lista KUPIONYCH produktów z czasem
+    trwania (np. {"bundle_optimum": ["topad7", "pushup_automatic"]}). Rozróżniamy:
+
+      promocja widoczności (is_promoted=True):
+        top_ad    — wyróżnienie na górze listy, `promotion_days` = 3/7/30 (topadN)
+        homepage  — ogłoszenie na stronie głównej, `promotion_days` = N (homepageN)
+        highlight / urgent — tylko gdy brak topad/homepage (rzadkie)
+      NIE jest promocją widoczności:
+        ad_page_customized (= flaga premium_ad_page) — płatny wygląd strony ogłoszenia;
+            mają go m.in. wszystkie ogłoszenia mzuri. Wcześniej liczone jako „premium"
+            i zawyżało % promowanych.
+        pushup / pushup_automatic — PŁATNE ODŚWIEŻENIE (jednorazowe / automatyczne
+            z pakietu). To rodzaj odświeżenia, nie promocji — patrz refresh_kind().
+
+    Zwraca pola zapisywane przy ogłoszeniu. Puste listy/None = brak.
+    """
+    promotion = ad.get("promotion") or {}
+    applied = ad.get("promotions_applied")
+    products = set()
+    package = None
+    if isinstance(applied, dict):
+        for key, vals in applied.items():
+            products.update(v for v in (vals or []) if isinstance(v, str))
+            if package is None and key.startswith("bundle_"):
+                package = key[len("bundle_"):]
+    # Opcje z `promotion.options` (bundle_basic, promoted_ad_7, pushup) — uzupełnienie,
+    # gdy `promotions_applied` jest puste/nieobecne.
+    days_from_options = None
+    for opt in promotion.get("options") or []:
+        opt = str(opt).lower()
+        if package is None and opt.startswith("bundle_"):
+            package = opt[len("bundle_"):]
+        m = _PROMOTED_AD_RE.match(opt)
+        if m:
+            days_from_options = int(m.group(1))
+        if opt == "pushup":
+            products.add("pushup")
+
+    topad_days = [int(m.group(1)) for m in map(_TOPAD_RE.match, products) if m]
+    homepage_days = [int(m.group(1)) for m in map(_HOMEPAGE_RE.match, products) if m]
+
+    ptype, pdays = None, None
+    if topad_days:
+        ptype, pdays = "top_ad", max(topad_days)
+    elif promotion.get("top_ad"):
+        ptype, pdays = "top_ad", days_from_options
+    elif homepage_days:
+        ptype, pdays = "homepage", max(homepage_days)
+    elif promotion.get("highlighted"):
+        ptype = "highlight"
+    elif promotion.get("urgent"):
+        ptype = "urgent"
+
+    return {
+        "is_promoted": ptype is not None,
+        "promotion_type": ptype,
+        "promotion_days": pdays,
+        # Dodatkowe produkty obok głównego typu (np. top_ad + homepage7).
+        "promotion_products": sorted(products),
+        "promotion_package": package,
+        "pushup_time": ad.get("pushup_time") or None,
+    }
+
+
+def promotion_breakdown_key(listing: dict) -> str:
+    """Klucz do `daily_counts[].promotion_breakdown`: typ + czas trwania, np. `top_ad_7d`."""
+    ptype = listing.get("promotion_type") or "unknown"
+    days = listing.get("promotion_days")
+    return f"{ptype}_{days}d" if days else ptype
+
+
+REFRESH_KINDS = ("auto", "paid", "free")
+
+
+def refresh_kind(listing: dict, refreshed_date: str):
+    """
+    Rodzaj odświeżenia (od 2026-12-12), tylko dla ogłoszeń z API OLX:
+      "auto" — automatyczne odświeżenie z pakietu (pushup_automatic),
+      "paid" — jednorazowe płatne podbicie (pushup),
+      "free" — bez płatnego podbicia (przedłużenie ogłoszenia po 30 dniach / darmowe).
+    Płatne = data `pushup_time` (ostatnie płatne podbicie) równa dacie odświeżenia.
+    None = nie wiadomo (ogłoszenie z fallbacku Playwright, bez danych API).
+    """
+    if "pushup_time" not in listing:
+        return None
+    pt = listing.get("pushup_time")
+    if pt and refreshed_date and str(pt)[:10] == refreshed_date:
+        return "auto" if "pushup_automatic" in (listing.get("promotion_products") or []) else "paid"
+    return "free"
 
 
 def extract_listing_id(url):
@@ -1138,31 +1243,48 @@ def scrape_user_via_api(profile_key, profile_config):
     Scrape a user profile via OLX REST API (api/v1/offers?user_id=UUID).
     Works reliably from GitHub Actions IPs — no browser needed.
     Requires 'uuid' key in profile_config.
-
-    Podnosi OlxApiError, gdy którakolwiek strona nie da się pobrać — także ta
-    druga i dalsze. Zwrócenie tego, co zdążyło się pobrać, dawałoby zaniżony
-    `count` przy poprawnie wyglądającym crosschecku, czyli dokładnie sygnaturę
-    skanu częściowego z 2026-07-11.
     """
     uuid = profile_config.get("uuid")
     if not uuid:
         log.error(f"  [{profile_key}] No UUID configured, cannot use API scraping")
         return {"listings": [], "count": 0, "header_count": None, "pages_scraped": 0}
+    return _scrape_offers_api(
+        profile_key, f"category_id=0&sort_by=created_at%3Adesc&user_id={uuid}", limit=10)
 
+
+def scrape_category_via_api(profile_key, profile_config):
+    """
+    Scrape kategorii przez API OLX (`api_params` w PROFILES, np. category_id + city_id).
+    Ten sam zbiór ogłoszeń co strona kategorii, ale bez przeglądarki (od 2026-12-12).
+    """
+    params = profile_config["api_params"]
+    query = "&".join(f"{k}={v}" for k, v in params.items()) + "&sort_by=created_at%3Adesc"
+    return _scrape_offers_api(profile_key, query, limit=50)
+
+
+def _scrape_offers_api(profile_key, query, limit):
+    """
+    Pobiera wszystkie strony `api/v1/offers` dla zapytania i zwraca wynik skanu.
+
+    Podnosi OlxApiError, gdy którakolwiek strona nie da się pobrać — także ta
+    druga i dalsze. Zwrócenie tego, co zdążyło się pobrać, dawałoby zaniżony
+    `count` przy poprawnie wyglądającym crosschecku, czyli dokładnie sygnaturę
+    skanu częściowego z 2026-07-11.
+
+    UWAGA: API wstawia ogłoszenia promowane (top_ad) na KAŻDĄ stronę wyników —
+    surowa lista ma duplikaty (np. 426 wierszy = 391 unikalnych ogłoszeń).
+    Koniec paginacji liczymy więc po unikalnych ID, nie po liczbie wierszy.
+    """
     s = get_api_session()
-    all_ads = []
+    unique_ads = {}
     offset = 0
-    limit = 10
     total = None
     page_num = 1
-    max_pages = 50
+    max_pages = 60
+    stopped_reason = None
 
-    while page_num <= max_pages:
-        url = (
-            f"https://www.olx.pl/api/v1/offers"
-            f"?offset={offset}&limit={limit}&category_id=0"
-            f"&sort_by=created_at%3Adesc&user_id={uuid}"
-        )
+    while True:
+        url = f"https://www.olx.pl/api/v1/offers?offset={offset}&limit={limit}&{query}"
         log.info(f"  [{profile_key}] API page {page_num} (offset={offset})")
         # Bez try/except: OlxApiError leci wyżej, gdzie profil dostaje
         # crosscheck="error" (ochrona danych + ok:false + alert), zamiast
@@ -1177,22 +1299,25 @@ def scrape_user_via_api(profile_key, profile_config):
             total = meta.get("total_elements", 0)
             log.info(f"  [{profile_key}] Total (API): {total}")
 
-        log.info(f"  [{profile_key}] Page {page_num}: {len(ads)} listings")
-        all_ads.extend(ads)
+        for ad in ads:
+            unique_ads.setdefault(ad.get("id") or ad.get("url"), ad)
+        log.info(f"  [{profile_key}] Page {page_num}: {len(ads)} rows, unikalnych łącznie {len(unique_ads)}")
 
-        # Stop if we have everything or no next page
         next_link = links.get("next")
         has_next = bool(next_link and isinstance(next_link, dict) and next_link.get("href"))
-        if not has_next or len(all_ads) >= (total or 0):
+        if not ads or not has_next or len(unique_ads) >= (total or 0):
+            break
+        if page_num >= max_pages:
+            stopped_reason = f"przekroczono limit {max_pages} stron API"
             break
 
         offset += limit
         page_num += 1
         time.sleep(random.uniform(0.8, 1.5))
 
-    listings = _parse_ads_json(all_ads)
+    listings = _parse_ads_json(list(unique_ads.values()))
 
-    # Deduplicate
+    # Deduplicate (po listing_id z URL-a)
     seen_ids = set()
     unique = []
     for listing in listings:
@@ -1201,12 +1326,17 @@ def scrape_user_via_api(profile_key, profile_config):
             seen_ids.add(lid)
             unique.append(listing)
 
-    return {
+    result = {
         "listings": unique,
         "count": len(unique),
         "header_count": total,
         "pages_scraped": page_num,
+        "source": "api",
     }
+    if stopped_reason:
+        result["incomplete"] = True
+        result["incomplete_reason"] = stopped_reason
+    return result
 
 
 # ─── Playwright Scraping (kategoria) ─────────────────────────────────────────
@@ -1243,7 +1373,14 @@ def _parse_ads_json(ads):
                 pass
         if last_refresh:
             try:
-                refreshed = datetime.fromisoformat(last_refresh.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+                lr_dt = datetime.fromisoformat(last_refresh.replace("Z", "+00:00"))
+                cr_dt = datetime.fromisoformat(created_time.replace("Z", "+00:00")) if created_time else None
+                # API ma last_refresh_time ZAWSZE — dla nieodświeżanego ogłoszenia to
+                # czas utworzenia (albo kilka minut później: edycja po publikacji).
+                # To nie jest odświeżenie; tak samo jak karta OLX nie pokazuje wtedy
+                # „Odświeżono".
+                if cr_dt is None or (lr_dt - cr_dt) >= timedelta(hours=1):
+                    refreshed = lr_dt.strftime("%Y-%m-%d")
             except Exception:
                 pass
 
@@ -1272,7 +1409,7 @@ def _parse_ads_json(ads):
                 "last_refresh_timestamp": last_refresh or None,
                 "location": location_text,
                 "image_url": image_url,
-                **promotion_dict_to_fields(ad.get("promotion", {})),
+                **classify_api_promotion(ad),
             })
     return listings
 
@@ -1474,16 +1611,21 @@ def scrape_with_playwright_all(profiles):
     """
     results = {}
 
-    # Split profiles by type
-    category_profiles = {pk: cfg for pk, cfg in profiles.items() if cfg.get("is_category")}
-    user_profiles = {pk: cfg for pk, cfg in profiles.items() if not cfg.get("is_category")}
+    # Split profiles by type. Kategorie z `api_params` idą przez API OLX
+    # (od 2026-12-12); Playwright tylko dla kategorii bez API albo gdy API zawiedzie.
+    category_profiles = {pk: cfg for pk, cfg in profiles.items()
+                         if cfg.get("is_category") and not cfg.get("api_params")}
+    api_profiles = {pk: cfg for pk, cfg in profiles.items()
+                    if not cfg.get("is_category") or cfg.get("api_params")}
 
-    # ── User profiles via API (requests, no browser needed) ───────────────────
-    for pk, cfg in user_profiles.items():
-        log.info(f"[SCAN] Profile: {pk} (API)")
+    # ── Profiles via API (curl_cffi, no browser needed) ───────────────────────
+    for pk, cfg in api_profiles.items():
+        is_cat = bool(cfg.get("is_category"))
+        scrape_fn = scrape_category_via_api if is_cat else scrape_user_via_api
+        log.info(f"[SCAN] Profile: {pk} (API{' kategorii' if is_cat else ''})")
         profile_start = time.time()
         try:
-            result = scrape_user_via_api(pk, cfg)
+            result = scrape_fn(pk, cfg)
 
             scraped = result["count"]
             header = result["header_count"]
@@ -1497,7 +1639,7 @@ def scrape_with_playwright_all(profiles):
             else:
                 log.info(f"[CROSSCHECK] {pk}: MISMATCH scraped={scraped} vs header={header}, retrying...")
                 time.sleep(random.uniform(3, 5))
-                result2 = scrape_user_via_api(pk, cfg)
+                result2 = scrape_fn(pk, cfg)
                 c2 = result2["count"]
                 if c2 > scraped:
                     result2["crosscheck"] = "passed_retry"
@@ -1506,12 +1648,28 @@ def scrape_with_playwright_all(profiles):
                 else:
                     result["crosscheck"] = "best_of_two"
                     result["crosscheck_detail"] = f"1st={scraped}, 2nd={c2}, header={header}"
+                    # Kategoria z API: w testach unikalnych ogłoszeń było DOKŁADNIE
+                    # tyle, ile total_elements. Brak >3% po dwóch próbach to wynik
+                    # niepełny — chronimy dane jak przy urwanej paginacji (§7).
+                    best = max(scraped, c2)
+                    if is_cat and header and header - best > 2 and best < header * 0.97:
+                        result["incomplete"] = True
+                        result["incomplete_reason"] = (
+                            f"API zwróciło {best} z {header} ogłoszeń w dwóch próbach")
 
             result["duration_seconds"] = round(time.time() - profile_start, 1)
             results[pk] = result
+            if is_incomplete_scrape(result):
+                log.error(f"[NIEPEŁNY] {pk}: {result['count']} z {result['header_count']} ogłoszeń — "
+                          f"{result.get('incomplete_reason')}. Dane profilu NIE zostaną zaktualizowane.")
             log.info(f"[OK] {pk}: {result['count']} listings ({result['crosscheck']}) [{result['duration_seconds']}s]")
         except Exception as e:
             log.error(f"[ERROR] {pk}: {e}")
+            if is_cat and cfg.get("url"):
+                # Fallback: API kategorii zawiodło — próbujemy starą ścieżką (Playwright).
+                log.warning(f"[FALLBACK] {pk}: API kategorii zawiodło — próbuję Playwright")
+                category_profiles[pk] = cfg
+                continue
             results[pk] = {
                 "listings": [], "count": 0, "header_count": None,
                 "crosscheck": "error", "crosscheck_detail": str(e), "pages_scraped": 0,
@@ -1697,7 +1855,7 @@ def build_excel_from_data(output_path, json_path=JSON_PATH, ledger_path=HISTORY_
             pc = l.get("price_change")
             ch_cell = ws.cell(row=r, column=5, value=pc)
             ws.cell(row=r, column=6, value="✓" if l.get("is_promoted") else "—")
-            ws.cell(row=r, column=7, value=l.get("promotion_type") or "—")
+            ws.cell(row=r, column=7, value=promotion_breakdown_key(l) if l.get("is_promoted") else "—")
             ws.cell(row=r, column=8, value=l.get("promoted_days_current", 0))
             ws.cell(row=r, column=9, value=l.get("refresh_count", 0))
             ws.cell(row=r, column=10, value=l.get("published") or "")
@@ -2158,11 +2316,15 @@ def recompute_daily_refresh_reactivation(pd_):
 
     refresh_by_day = defaultdict(int)
     react_by_day = defaultdict(int)
+    # Rodzaje odświeżeń (od 2026-12-12, refresh_history[].kind): auto/paid/free.
+    kind_by_day = {k: defaultdict(int) for k in REFRESH_KINDS}
     for l in pd_.get("current_listings", []) + pd_.get("archived_listings", []):
         for h in l.get("refresh_history", []):
             b = bucket_for(str(h.get("refreshed_at", ""))[:10])
             if b:
                 refresh_by_day[b] += 1
+                if h.get("kind") in kind_by_day:
+                    kind_by_day[h["kind"]][b] += 1
         for h in l.get("reactivation_history", []):
             b = bucket_for(str(h.get("reactivated_at", ""))[:10])
             if b:
@@ -2174,6 +2336,11 @@ def recompute_daily_refresh_reactivation(pd_):
             continue
         e["refreshed_count"] = max(int(e.get("refreshed_count") or 0), refresh_by_day.get(d, 0))
         e["reactivated_count"] = max(int(e.get("reactivated_count") or 0), react_by_day.get(d, 0))
+        for k, by_day in kind_by_day.items():
+            field = f"refreshed_{k}_count"
+            val = max(int(e.get(field) or 0), by_day.get(d, 0))
+            if val or field in e:
+                e[field] = val
 
 
 def generate_dashboard_json(scan_results, scan_timestamp):
@@ -2310,7 +2477,7 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                     promo_breakdown = {}
                     for l in result["listings"]:
                         if l.get("is_promoted"):
-                            ptype = l.get("promotion_type", 'unknown')
+                            ptype = promotion_breakdown_key(l)
                             promo_breakdown[ptype] = promo_breakdown.get(ptype, 0) + 1
 
                     today_entry["promoted_count"] = promoted_count
@@ -2350,7 +2517,7 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                 promo_breakdown = {}
                 for l in result["listings"]:
                     if l.get("is_promoted"):
-                        ptype = l.get("promotion_type", 'unknown')
+                        ptype = promotion_breakdown_key(l)
                         promo_breakdown[ptype] = promo_breakdown.get(ptype, 0) + 1
 
                 # refreshed_count/reactivated_count przelicza recompute_daily_refresh_reactivation()
@@ -2403,6 +2570,16 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                 # NEW: Refresh count
                 "refresh_count": 0,
             }
+            # Rodzaje promocji i płatnych odświeżeń — tylko dane z API OLX
+            # (classify_api_promotion). Klucz `pushup_time` (także null) oznacza,
+            # że ogłoszenie przyszło z API, więc da się ustalić refresh_kind().
+            if "pushup_time" in listing:
+                nl["pushup_time"] = listing.get("pushup_time")
+                for key in ("promotion_days", "promotion_package"):
+                    if listing.get(key) is not None:
+                        nl[key] = listing[key]
+                if listing.get("promotion_products"):
+                    nl["promotion_products"] = listing["promotion_products"]
             new_listings.append(nl)
             current_ids.add(listing["listing_id"])
 
@@ -2452,6 +2629,16 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                     new_refreshed
                     and (not old_refreshed or new_refreshed > old_refreshed)
                 )
+                # Przejście na API (2026-12-12): ogłoszenie znane dotąd tylko z kart
+                # Playwrighta (brak klucza `pushup_time`) miało datę `refreshed` niepełną
+                # — karta pokazuje „Odświeżono dnia X" tylko dla części odświeżeń, a samą
+                # datę (np. po przedłużeniu) parser brał za publikację. Data z API starsza
+                # niż poprzedni skan to więc nie nowe odświeżenie, tylko uzupełnienie
+                # danych. Bez tego migracja wpisałaby ~100 fałszywych eventów wstecz do
+                # daily_counts. Odświeżenia od poprzedniego skanu liczymy normalnie.
+                if (is_new_refresh and "pushup_time" in nl and "pushup_time" not in old
+                        and new_refreshed < str(old.get("last_seen") or "")[:10]):
+                    is_new_refresh = False
 
                 if is_new_refresh:
                     # Deduplikacja per dzień: max 1 wpis w historii dla danej daty.
@@ -2461,11 +2648,15 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                     )
                     if not already_counted:
                         nl["refresh_count"] += 1
-                        nl["refresh_history"].append({
+                        entry = {
                             "refreshed_at": new_refreshed,
                             "detected_at": now_str,
                             "old_date": old_refreshed,
-                        })
+                        }
+                        kind = refresh_kind(nl, new_refreshed)
+                        if kind:
+                            entry["kind"] = kind
+                        nl["refresh_history"].append(entry)
                         log.info(f"  [REFRESHED] {lid}: '{nl['title'][:50]}' - odświeżeń: {nl['refresh_count']}")
             elif lid in archived_map:
                 # Ogłoszenie wróciło z archiwum — to REAKTYWACJA
@@ -2504,12 +2695,16 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                     )
                     if not already_counted:
                         nl["refresh_count"] += 1
-                        nl["refresh_history"].append({
+                        entry = {
                             "refreshed_at": new_refreshed_reactivated,
                             "detected_at": now_str,
                             "old_date": old_archived_refreshed,
                             "during_reactivation": True,
-                        })
+                        }
+                        kind = refresh_kind(nl, new_refreshed_reactivated)
+                        if kind:
+                            entry["kind"] = kind
+                        nl["refresh_history"].append(entry)
                         log.info(f"  [REFRESHED-REACT] {lid}: refresh wykryty przy reaktywacji")
 
                 # Usuń z archiwum
@@ -2574,6 +2769,41 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                 nl["promoted_days_current"] = old.get("promoted_days_current", 0)
                 nl["promoted_sessions_count"] = old.get("promoted_sessions_count", 0)
 
+                # Migracja klasyfikacji (2026-12-12): „premium" ze starego mapowania to
+                # sam płatny wygląd strony (ad_page_customized), NIE promocja widoczności,
+                # a „pushup" to płatne ODŚWIEŻENIE (teraz refresh_history[].kind).
+                # Takie „sesje" kasujemy po cichu zamiast zapisywać do promotion_history
+                # jako zakończoną promocję, której nigdy nie było.
+                if old_is_promoted and old.get("promotion_type") in ("premium", "pushup") and "pushup_time" in nl:
+                    old = dict(old, promoted_sessions_count=max(0, old.get("promoted_sessions_count", 0) - 1),
+                               promoted_days_current=0)
+                    old.pop("promotion_started_at", None)
+                    old_is_promoted = False
+                    nl["promoted_days_current"] = 0
+                    nl["promoted_sessions_count"] = old["promoted_sessions_count"]
+                    nl.pop("promotion_started_at", None)
+                    log.info(f"  [PROMO MIGRACJA] {lid}: 'premium' (wygląd strony) to nie promocja — reset sesji")
+
+                # Zmiana wykupionego produktu bez przerwy (np. topad7 → topad30):
+                # zamykamy starą sesję i otwieramy nową. Tylko gdy OBA czasy trwania są
+                # znane — stare rekordy bez `promotion_days` nie są dzielone przy migracji.
+                if (old_is_promoted and new_is_promoted
+                        and old.get("promotion_days") and nl.get("promotion_days")
+                        and (old.get("promotion_type"), old.get("promotion_days"))
+                        != (nl.get("promotion_type"), nl.get("promotion_days"))):
+                    nl["promotion_history"].append({
+                        "start_date": old.get("promotion_started_at", today),
+                        "end_date": today,
+                        "days": old.get("promoted_days_current", 1),
+                        "promotion_type": old.get("promotion_type", "unknown"),
+                        "promotion_days": old.get("promotion_days"),
+                        "session_number": old.get("promoted_sessions_count", 0),
+                    })
+                    pd_["promotion_history"][lid] = nl["promotion_history"]
+                    old_is_promoted = False
+                    log.info(f"  [PROMO ZMIANA] {lid}: {old.get('promotion_type')}/{old.get('promotion_days')}d "
+                             f"→ {nl.get('promotion_type')}/{nl.get('promotion_days')}d")
+
                 if new_is_promoted and not old_is_promoted:
                     # STARTED promotion today
                     nl["promotion_started_at"] = today
@@ -2609,6 +2839,7 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                         "end_date": today,
                         "days": days,
                         "promotion_type": old.get("promotion_type", "unknown"),
+                        "promotion_days": old.get("promotion_days"),
                         "session_number": old.get("promoted_sessions_count", 0)
                     })
 

@@ -33,7 +33,8 @@ Język projektu i dokumentacji: **polski**. Pisz komunikaty/commity po polsku.
 - Python 3.11+ (Actions używają 3.12)
 - `requests` + `beautifulsoup4` + `lxml` — scraping HTML
 - `curl_cffi` — **wymagany**, impersonacja TLS przeglądarki; OLX blokuje `requests` po odcisku JA3 (patrz Gotchas)
-- `playwright` — główny silnik scrapingu (renderuje stronę OLX)
+- `playwright` — **fallback** scrapingu kategorii (gdy API OLX zawiedzie); od 2026-12-12 wszystkie
+  profile, także kategoria, idą przez API OLX (`api/v1/offers`) na `curl_cffi`
 - `brotli` — **wymagany**, OLX zwraca `Content-Encoding: br` (patrz Gotchas)
 - `openpyxl` — generowanie Excela
 - `matplotlib` — wykresy w mailu
@@ -55,7 +56,13 @@ Pełna lista: `requirements.txt`.
     TLS, ponawianiem 429/5xx i rotacją profilu impersonacji przy 403 (patrz §7).
   - `_api_get_json()` + `OlxApiError` — pobranie strony API OLX z ponowieniem i jawnym
     błędem zamiast cichego zera, gdy odpowiedź nie jest JSON-em (patrz §7).
-  - `scrape_with_playwright_all()` — główny scrape wszystkich profili w jednej przeglądarce.
+  - `scrape_with_playwright_all()` — główny scrape wszystkich profili (nazwa historyczna). Profile
+    użytkowników ORAZ kategorie z `api_params` idą przez API OLX (`scrape_user_via_api()` /
+    `scrape_category_via_api()` → wspólne `_scrape_offers_api()`); Playwright tylko dla kategorii
+    bez `api_params` albo jako fallback, gdy API kategorii podniesie wyjątek.
+  - `classify_api_promotion()` — rodzaj promocji z API (`promotions_applied`): `top_ad`/`homepage`
+    + `promotion_days` (3/7/30), pakiet, lista produktów, `pushup_time` (patrz §7).
+    `promotion_breakdown_key()` → klucz `top_ad_7d` itd. `refresh_kind()` → `auto`/`paid`/`free`.
   - `scrape_with_crosscheck()` — scrape + weryfikacja liczby wyników z nagłówkiem strony.
   - `parse_card()` / `parse_listings_from_soup()` — parsowanie kart ogłoszeń (selektor `[data-cy="l-card"]` z fallbackami).
   - `detect_promoted_status()` / `promotion_dict_to_fields()` — wykrywanie płatnych promocji.
@@ -167,6 +174,9 @@ Pełna lista: `requirements.txt`.
   Histogram „💰 Rozkład cen" (suwak dnia): słupki co `HIST_STEP` = 25 zł, oferty powyżej `HIST_MAX_PRICE`
   = 1500 zł pominięte (tylko ich liczba w kafelku „Pow. 1500 zł"), oś wspólna dla wszystkich dni profilu,
   statystyki z dolnych granic kubełków. Dni w starym formacie (krok dynamiczny) rysuje zgrubnie z notką.
+  Pod kafelkami profilu pasek „🎯 Rodzaje promocji" (np. „Wyróżnienie 7 dni: 17") i „🔄 Odświeżenia
+  (7 dni)" wg rodzaju (płatne / auto z pakietu / bez płatnego podbicia); badge promocji w tabeli
+  pokazuje czas trwania (`🔝30d`), tooltip odświeżenia — rodzaj ostatniego odświeżenia.
   W belce linki do podstron: **Skany** (`scans.html`) i **Trend** (`trend.html`).
 - `docs/scans.html` — podstrona „Historia skanów" (czas/profil, crosscheck). Czyta `docs/api/status.json` + `history.json`.
 - `docs/trend.html` — podstrona „Trend w czasie" w stylu betonometr.pl. **Wykresy na czystym canvasie (bez bibliotek)**:
@@ -206,7 +216,8 @@ CHANGELOG.md (pełna historia zmian) + raporty napraw (NAPRAWA_*, ROOT_CAUSE_RAP
         id, title, price, price_text, url, published, refreshed,
         first_seen, last_seen, first_price, price_change, previous_price,
         is_promoted, promotion_type, promoted_days_current, promoted_sessions_count, promotion_history[],
-        image_url, refresh_count, refresh_history[],
+        promotion_days?, promotion_products?[], promotion_package?, pushup_time?,   // tylko z API (od 2026-12-12)
+        image_url, refresh_count, refresh_history[],   // refresh_history[].kind? = auto|paid|free
         reactivated, reactivation_history[], reactivation_count,
         missed_scans   // tylko gdy ogłoszenie nieobecne w skanie, ale aktywne (rotacja OLX, §7)
       } ],
@@ -216,7 +227,9 @@ CHANGELOG.md (pełna historia zmian) + raporty napraw (NAPRAWA_*, ROOT_CAUSE_RAP
       "price_history": { "<id>": [ {date, old_price, new_price, change} ] },
       "daily_counts": [ {date, count, change, added, removed, new_count, median_price,
                          price_distribution, refreshed_count, reactivated_count, promoted_count,
+                         promotion_breakdown, refreshed_auto_count?, refreshed_paid_count?, refreshed_free_count?,
                          removed_corrected?, removed_original?} ], // limit 90 dni; pola *_corrected/*_original = ślad ręcznej korekty
+                                                             // promotion_breakdown = {"top_ad_7d": n, "homepage_7d": n, ...} (od 2026-12-12)
                                                              // price_distribution = [{from, to, count}] co 25 zł,
                                                              // tylko niepuste kubełki, rosnąco po `from` (od 2026-11-03)
       "promotion_history": { "<id>": [ {start_date, end_date, days, session_number} ] }
@@ -228,7 +241,9 @@ CHANGELOG.md (pełna historia zmian) + raporty napraw (NAPRAWA_*, ROOT_CAUSE_RAP
 }
 ```
 
-`promotion_type`: `top_ad | highlight | urgent | premium | pushup | unknown`.
+`promotion_type` (od 2026-12-12): `top_ad | homepage | highlight | urgent` (+ `promotion_days`).
+Stare wartości `premium`/`pushup` mogą zostać w archiwum i `promotion_history` — to była błędna
+klasyfikacja (wygląd strony / płatne odświeżenie, nie promocja widoczności; patrz §7).
 
 ---
 
@@ -412,6 +427,27 @@ Brak testów automatycznych i lintera w repo — weryfikacja przez `--scan`/`--s
   wyników OLX zdąży minąć, a „przeprowadzka" nie zdąży zafałszować stanu profilu.
   Zweryfikowane na żywych danych: 20/20 ogłoszeń OBECNYCH w wynikach Lublina daje
   `False` (także te z dzielnic, np. Czuby) — zero fałszywych archiwizacji.
+- **Kategoria przez API OLX, nie przez stronę (od 2026-12-12).** `api/v1/offers?category_id=11&city_id=10119`
+  zwraca ten sam zbiór co strona kategorii (test: 394/394 vs 392/394 z Playwrighta, ceny 1:1) w ~10 s
+  zamiast ~80 s. **API wstawia ogłoszenia promowane na KAŻDĄ stronę wyników** — surowe wiersze mają
+  duplikaty (426 wierszy = 391 ogłoszeń), więc koniec paginacji i liczba ogłoszeń liczone są po
+  unikalnych ID (`_scrape_offers_api`). Nie wracaj do `len(all_ads) >= total` — przy duplikatach
+  urywa paginację za wcześnie. Brak >3% vs `total_elements` po dwóch próbach = `incomplete`.
+- **Promocja ≠ płatny wygląd strony ≠ płatne odświeżenie (od 2026-12-12).** W API OLX:
+  `promotions_applied` = kupione produkty z czasem trwania (`topad3/7/30`, `homepage7`,
+  `pushup`, `pushup_automatic`, `ad_page_customized`). Promocja widoczności to tylko `topad*`
+  (`top_ad`) i `homepage*` (+ rzadkie `highlighted`/`urgent`). Flaga `premium_ad_page`
+  (= `ad_page_customized`) to SAM wygląd strony — stare mapowanie liczyło ją jako „premium"
+  i zawyżało % promowanych (mzuri: 72/73 „promowanych", faktycznie 0). `pushup`/`pushup_automatic`
+  to płatne ODŚWIEŻENIA → `refresh_history[].kind` (`paid`/`auto`), reszta odświeżeń = `free`
+  (głównie przedłużenie ogłoszenia: `valid_to = odświeżenie + 30 dni`). Rodzaj ustalamy po
+  `pushup_time` (data ostatniego płatnego podbicia) == data odświeżenia.
+  `last_refresh_time` w API jest ZAWSZE (dla nieodświeżanego = czas utworzenia / edycji kilka
+  minut później) — `refreshed` ustawiamy tylko gdy różni się od utworzenia o ≥ 1 h.
+  Przejście z kart Playwrighta na API nie generuje eventów odświeżeń wstecz (karta pokazywała
+  datę odświeżenia tylko częściowo) — liczone są tylko odświeżenia od poprzedniego skanu.
+  API nie podaje daty startu/końca promocji: sesje dalej wykrywa `promotion_history` po
+  zniknięciu produktu między skanami; zmiana produktu (np. topad7 → topad30) = nowa sesja.
 - **Excel NIE jest w repo.** Od 2026-05-31 `szperacz_olx.xlsx` jest w `.gitignore` i generowany na żądanie
   (`build_excel_from_data()`), bo binarny xlsx commitowany co scan rozdymał `.git`. Wieczny zapis trendu to
   append-only ledger `data/history/daily_summary.ndjson` (NIGDY nie przepisuj — tylko dopisuj). Literalny snapshot
@@ -454,7 +490,7 @@ Brak testów automatycznych i lintera w repo — weryfikacja przez `--scan`/`--s
 
 ## 8. Konwencje pracy w tym repo
 
-- Gałąź robocza tej sesji: `claude/recent-scans-error-o4wf8u`. Commituj i pushuj tam.
+- Gałąź robocza tej sesji: `claude/sharp-brahmagupta-t2fitt`. Commituj i pushuj tam.
 - Commity i komunikaty po polsku, w stylu istniejącej historii.
 - Nie dodawaj PR bez wyraźnej prośby.
 - **Po skończonych zmianach pytaj, czy zmergować je do `main`** (sam nie pushuj do `main` ani nie otwieraj PR bez zgody).
