@@ -13,6 +13,30 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.0.0/).
 
 ---
 
+## [2026-12-13] - 👻 Ogłoszenia ukryte przez OLX w wyszukiwarce trafiają do archiwum
+
+### Problem
+Od 7.12 każdy skan miał status „anomalia" (alert `stale_listings`). Jedna przyczyna:
+ogłoszenie `1doB1Q` („Pokój 22m2 Lublin Lipowa…", 1350 zł) nieobecne w wynikach od 24 skanów.
+Strona ogłoszenia działa (`isActive: true`, ważne do 22.12, okruszki „stancje-pokoje/lublin"),
+więc `verify_listing_active()` i `listing_left_category()` słusznie mówiły „żyje, w kategorii".
+Ale wyszukiwanie API po sprzedawcy zwraca **0 ogłoszeń** — OLX ukrył je w wyszukiwarce
+(sprzedawca nieaktywny od 22.11; powodu moderacji nie da się ustalić z zewnątrz).
+
+### Weryfikacja
+- 30/30 losowych ogłoszeń z wyników kategorii jest też w wyszukiwaniu po swoim sprzedawcy.
+- UUID sprzedawcy odczytany ze strony ogłoszenia = UUID z API w 8/8 przypadków;
+  `listing_hidden_from_search()` dla 8 widocznych ogłoszeń → False, dla `1doB1Q` → True.
+- Pełny skan próbny: `1doB1Q` w archiwum z powodem „ukryte przez OLX", status `success`, 0 alertów.
+
+### Changed 🔧
+- `listing_hidden_from_search()` — wołane po `listing_left_category()` (te same warunki: profil
+  kategorii, ≥ 3 nieobecności, strona żyje). Brak w wyszukiwaniu po sprzedawcy → archiwizacja
+  z `archived_reason: "ukryte przez OLX"`. Błąd / wynik niepełny / brak UUID → nie archiwizujemy.
+- Nowe pole `user_uuid` (UUID sprzedawcy z API) w ogłoszeniach.
+
+---
+
 ## [2026-12-12] - 🐛 Drugi skan dnia nie gubi już przybyło/zniknęło
 
 ### Problem

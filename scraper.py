@@ -398,6 +398,54 @@ def listing_left_category(listing_url: str, category_url: str, timeout: int = 10
         return None
 
 
+_SELLER_UUID_RE = re.compile(r'"user":\{"id":\d+,[^{}]*?"uuid":"([0-9a-f-]{36})"')
+
+
+def listing_hidden_from_search(listing: dict, timeout: int = 15):
+    """
+    Czy ŻYWE ogłoszenie zostało UKRYTE przez OLX w wyszukiwarce (od 2026-12-13)?
+
+    Incydent 1doB1Q (12.2026): strona ogłoszenia działa (`isActive: true`, w kategorii
+    Lublin), ale ogłoszenia nie ma w wynikach od 24 skanów, a wyszukiwanie po koncie
+    sprzedawcy zwraca 0 ogłoszeń — OLX ukrył je (moderacja / konto). Takie ogłoszenie
+    nigdy nie wróci do wyników, a wisząc w `current_listings` codziennie odpalało alert
+    `stale_listings`.
+
+    Sprawdzamy wyszukiwanie API po sprzedawcy (`user_id`). Kontrola: 30/30 ogłoszeń
+    obecnych w wynikach kategorii jest też w wyszukiwaniu po swoim sprzedawcy, więc brak
+    tam = ogłoszenie niewidoczne dla rynku.
+
+    Zwraca True (ukryte — można archiwizować), False (jest w wyszukiwarce), None (nie
+    ustalono: brak UUID sprzedawcy, błąd sieci, wynik niepełny) — None NIE archiwizuje.
+    """
+    lid = listing.get("id")
+    uuid = listing.get("user_uuid")
+    try:
+        if not uuid and listing.get("url"):
+            resp = get_session().get(listing["url"].split("?")[0], timeout=timeout, allow_redirects=True)
+            if resp.status_code != 200:
+                return None
+            found = set(_SELLER_UUID_RE.findall(resp.text.replace('\\"', '"')))
+            if len(found) != 1:
+                log.warning(f"[ukryte] {lid}: nie ustalono sprzedawcy ze strony ({len(found)} kandydatów) — nie rozstrzygam")
+                return None
+            uuid = found.pop()
+        if not uuid:
+            return None
+        res = _scrape_offers_api(f"ukryte?{lid}", f"category_id=0&user_id={uuid}", limit=50)
+        ids = {l["listing_id"] for l in res["listings"]}
+        if lid in ids:
+            return False
+        total = res.get("header_count") or 0
+        if is_incomplete_scrape(res) or len(ids) < total - 2:
+            return None  # wynik niepełny — nie wiemy, czy ogłoszenie by się znalazło
+        log.info(f"[ukryte] {lid}: brak w wyszukiwarce OLX (sprzedawca ma tam {len(ids)} ogłoszeń)")
+        return True
+    except Exception as e:
+        log.warning(f"[ukryte] {lid}: błąd sprawdzenia wyszukiwarki: {e} — nie rozstrzygam")
+        return None
+
+
 def get_api_session():
     """Sesja do endpointów JSON API OLX (profile użytkowników)."""
     if "api" not in _session_cache:
@@ -1409,6 +1457,7 @@ def _parse_ads_json(ads):
                 "last_refresh_timestamp": last_refresh or None,
                 "location": location_text,
                 "image_url": image_url,
+                "user_uuid": (ad.get("user") or {}).get("uuid"),
                 **classify_api_promotion(ad),
             })
     return listings
@@ -2421,6 +2470,7 @@ def generate_dashboard_json(scan_results, scan_timestamp):
         # miasto/kategorię) — archiwizujemy je zamiast trzymać w nieskończoność, patrz
         # listing_left_category() i §7 CLAUDE.md.
         left_category_ids = set()
+        exit_reasons = {}  # id -> archived_reason dla left_category_ids
         verified_any = False
         profile_cfg = PROFILES.get(pk, {})
         check_category = bool(profile_cfg.get("is_category") and profile_cfg.get("url"))
@@ -2446,6 +2496,15 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                             log.info(f"[{pk}] Ogłoszenie żyje, ale wyszło poza monitorowaną kategorię "
                                      f"(nieobecne od {missed_so_far} skanów) — archiwizuję: {old_l['id']}")
                             left_category_ids.add(old_l["id"])
+                            exit_reasons[old_l["id"]] = "poza kategorią"
+                            continue
+                        # Żyje i jest w kategorii, ale OLX mógł je ukryć w wyszukiwarce.
+                        time.sleep(0.7)
+                        if listing_hidden_from_search(old_l) is True:
+                            log.info(f"[{pk}] Ogłoszenie żyje, ale OLX ukrył je w wyszukiwarce "
+                                     f"(nieobecne od {missed_so_far} skanów) — archiwizuję: {old_l['id']}")
+                            left_category_ids.add(old_l["id"])
+                            exit_reasons[old_l["id"]] = "ukryte przez OLX"
                             continue
                     log.info(f"[{pk}] Ogłoszenie nieobecne w skanie, ale aktywne na OLX — zachowuję: {old_l['id']}")
                     carried_ids.add(old_l["id"])
@@ -2582,6 +2641,8 @@ def generate_dashboard_json(scan_results, scan_timestamp):
             # Rodzaje promocji i płatnych odświeżeń — tylko dane z API OLX
             # (classify_api_promotion). Klucz `pushup_time` (także null) oznacza,
             # że ogłoszenie przyszło z API, więc da się ustalić refresh_kind().
+            if listing.get("user_uuid"):
+                nl["user_uuid"] = listing["user_uuid"]
             if "pushup_time" in listing:
                 nl["pushup_time"] = listing.get("pushup_time")
                 for key in ("promotion_days", "promotion_package"):
@@ -2907,8 +2968,9 @@ def generate_dashboard_json(scan_results, scan_timestamp):
                         continue
                     if old_l["id"] in left_category_ids:
                         # Ogłoszenie nadal istnieje na OLX, ale nie w naszej kategorii
-                        # — dla monitorowanego rynku zniknęło (liczy się jako `removed`).
-                        old_l["archived_reason"] = "poza kategorią"
+                        # albo OLX ukrył je w wyszukiwarce — dla monitorowanego rynku
+                        # zniknęło (liczy się jako `removed`).
+                        old_l["archived_reason"] = exit_reasons.get(old_l["id"], "poza kategorią")
                     elif old_l.get("url"):
                         log.info(f"[{pk}] Potwierdzono nieaktywność — archiwizuję: {old_l['id']}")
                     else:

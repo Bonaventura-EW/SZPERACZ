@@ -93,6 +93,8 @@ Pełna lista: `requirements.txt`.
   - `listing_left_category()` — czy ŻYWE ogłoszenie wyszło poza monitorowaną kategorię
     (autor zmienił miasto/kategorię). Rozstrzyga po okruszkach na stronie ogłoszenia;
     `None` = nie ustalono → NIE archiwizujemy (patrz §7).
+  - `listing_hidden_from_search()` — czy ŻYWE ogłoszenie w kategorii OLX ukrył w wyszukiwarce
+    (brak w wyszukiwaniu API po sprzedawcy `user_id`). `None` = nie ustalono → NIE archiwizujemy (§7).
   - `is_incomplete_scrape()` + flagi `incomplete`/`incomplete_reason` — skan z awaryjnie
     urwaną paginacją (strona bez kart ogłoszeń, timeout) jest błędem scrapera niezależnie
     od progu `HEADER_SHORTFALL_RATIO` (patrz §7).
@@ -223,13 +225,15 @@ CHANGELOG.md (pełna historia zmian) + raporty napraw (NAPRAWA_*, ROOT_CAUSE_RAP
         first_seen, last_seen, first_price, price_change, previous_price,
         is_promoted, promotion_type, promoted_days_current, promoted_sessions_count, promotion_history[],
         promotion_days?, promotion_products?[], promotion_package?, pushup_time?,   // tylko z API (od 2026-12-12)
+        user_uuid?,   // UUID sprzedawcy z API (od 2026-12-13) — do listing_hidden_from_search()
         image_url, refresh_count, refresh_history[],   // refresh_history[].kind? = auto|paid|free
         reactivated, reactivation_history[], reactivation_count,
         missed_scans   // tylko gdy ogłoszenie nieobecne w skanie, ale aktywne (rotacja OLX, §7)
       } ],
       "archived_listings": [ { ...jw. + archived_date, archived_reason? } ],   // BEZ LIMITU (paginacja po stronie dashboardu)
                                                              // archived_reason = "poza kategorią" gdy ogłoszenie żyje,
-                                                             // ale opuściło monitorowaną kategorię (§7)
+                                                             // ale opuściło monitorowaną kategorię, albo
+                                                             // "ukryte przez OLX" — żyje, ale nie ma go w wyszukiwarce (§7)
       "price_history": { "<id>": [ {date, old_price, new_price, change} ] },
       "daily_counts": [ {date, count, change, added, removed, new_count, median_price,
                          price_distribution, refreshed_count, reactivated_count, promoted_count,
@@ -433,6 +437,17 @@ Brak testów automatycznych i lintera w repo — weryfikacja przez `--scan`/`--s
   wyników OLX zdąży minąć, a „przeprowadzka" nie zdąży zafałszować stanu profilu.
   Zweryfikowane na żywych danych: 20/20 ogłoszeń OBECNYCH w wynikach Lublina daje
   `False` (także te z dzielnic, np. Czuby) — zero fałszywych archiwizacji.
+- **„Żywe i w kategorii" ≠ „widoczne": OLX potrafi ukryć ogłoszenie w wyszukiwarce (od 2026-12-13).**
+  Incydent `1doB1Q`: strona działa (`isActive: true`, okruszki Lublin), ale od 24 skanów brak
+  w wynikach i alert `stale_listings` przy KAŻDYM skanie (status „anomalia" od 7.12). Wyszukiwanie
+  API po sprzedawcy (`user_id`) zwracało 0 ogłoszeń — OLX ukrył konto/ogłoszenie (moderacja;
+  powodu nie da się ustalić z zewnątrz). Teraz po `CATEGORY_EXIT_CHECK_MISSED_SCANS` nieobecnościach,
+  gdy `listing_left_category()` = False, pytamy `listing_hidden_from_search()`: brak ogłoszenia
+  w wyszukiwaniu po sprzedawcy → archiwizacja z `archived_reason: "ukryte przez OLX"` (liczy się
+  do `removed`). Kontrola: 30/30 ogłoszeń obecnych w wynikach kategorii jest też w wyszukiwaniu
+  po sprzedawcy + 8/8 przy odczycie UUID ze strony — zero fałszywych archiwizacji. UUID sprzedawcy:
+  `user_uuid` z API, dla starych rekordów ze strony ogłoszenia (dokładnie 1 kandydat, inaczej None).
+  Fail-safe: błąd/niepełny wynik/brak UUID → `None` → NIE archiwizujemy.
 - **Kolejny skan tego samego dnia ZAWSZE aktualizuje wpis `daily_counts` (od 2026-12-12).**
   Był warunek `count >= today_entry["count"]`: drugi skan z mniejszą liczbą ogłoszeń nie
   zapisywał nic — także `added`/`removed` — a następny skan porównywał już z nowym stanem
