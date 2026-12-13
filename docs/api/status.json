@@ -1,31 +1,14 @@
 {
-  "status": "warning",
-  "message": "Skan zakończony, ale wykryto poważne anomalie w: wszystkie_pokoje — sprawdź pole 'alerts'",
-  "alerts": [
-    {
-      "profile": "wszystkie_pokoje",
-      "type": "stale_listings",
-      "severity": "warning",
-      "message": "⚠️ UWAGA: profil „Wszystkie pokoje w Lublinie” — 1 ogłoszeń nieobecnych w wynikach od >= 12 skanów (max 25), a wciąż uznawanych za aktywne. Możliwa zmiana komunikatu OLX o nieaktualności — sprawdź verify_listing_active() (linki w polu 'stale_items').",
-      "stale_count": 1,
-      "max_missed_scans": 25,
-      "stale_items": [
-        {
-          "id": "1doB1Q",
-          "url": "https://www.olx.pl/d/oferta/pokoj-22m2-lublin-lipowa-srodmiescie-w-mieszkaniu-studenckim-wszystkie-oplaty-w-cenie-CID3-ID1doB1Q.html?search_reason=search%7Cpromoted",
-          "title": "Pokój 22m2 Lublin Lipowa Śródmieście w mieszkaniu studenckim, wszystkie opłaty w cenie",
-          "missed_scans": 25
-        }
-      ]
-    }
-  ],
+  "status": "success",
+  "message": "Skan 10 profili zakończony pomyślnie",
+  "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-13T10:42:54Z",
-    "duration_seconds": 39,
+    "timestamp": "2026-12-13T10:52:28Z",
+    "duration_seconds": 43,
     "profiles_scanned": 10,
     "total_listings": 477,
     "added": 3,
-    "removed": 5,
+    "removed": 6,
     "new_listings": 3,
     "price_changes": 1,
     "errors": [],
@@ -34,19 +17,19 @@
   },
   "nextScan": {
     "scheduled": "2026-12-14T07:00:00Z",
-    "in_seconds": 73025
+    "in_seconds": 72451
   },
   "profiles": {
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
       "count": 382,
       "added": 3,
-      "removed": 4,
+      "removed": 5,
       "new_listings": 3,
       "price_changes": 1,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=382, header=382",
-      "duration_seconds": 13.5,
+      "duration_seconds": 14.3,
       "ok": true,
       "error": null
     },
@@ -59,7 +42,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -72,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -85,7 +68,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.8,
+      "duration_seconds": 2.5,
       "ok": true,
       "error": null
     },
@@ -98,7 +81,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -111,7 +94,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=67, header=67",
-      "duration_seconds": 8.5,
+      "duration_seconds": 9.6,
       "ok": true,
       "error": null
     },
@@ -124,7 +107,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     },
@@ -137,7 +120,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -150,7 +133,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.1,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -163,7 +146,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.5,
       "ok": true,
       "error": null
     }

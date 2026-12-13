@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13 10:43:52",
+  "generated": "2026-12-13 10:53:20",
   "outflow": {
     "artymiuk": [
       {
@@ -1829,7 +1829,7 @@
         "date": "2026-12-12"
       },
       {
-        "count": 4,
+        "count": 5,
         "date": "2026-12-13"
       }
     ]
@@ -27922,7 +27922,7 @@
         "promoted_percentage": 9.7,
         "reactivated_count": 2,
         "refreshed_count": 5,
-        "removed": 4
+        "removed": 5
       }
     ]
   }
