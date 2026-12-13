@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13T10:40:53Z",
+  "last_updated": "2026-12-13T10:42:54Z",
   "retention_days": 30,
   "scans": [
     {
@@ -5206,7 +5206,7 @@
       }
     },
     {
-      "timestamp": "2026-12-13T10:40:53Z",
+      "timestamp": "2026-12-13T10:42:54Z",
       "date": "2026-12-13",
       "status": "warning",
       "message": "Skan zakończony, ale wykryto poważne anomalie w: wszystkie_pokoje — sprawdź pole 'alerts'",
@@ -5228,12 +5228,12 @@
           ]
         }
       ],
-      "duration_seconds": 36,
+      "duration_seconds": 39,
       "total_listings": 477,
       "added": 3,
       "removed": 5,
       "new_listings": 3,
-      "price_changes": 0,
+      "price_changes": 1,
       "profiles_scanned": 10,
       "errors": [],
       "profiles": {
@@ -5243,7 +5243,7 @@
           "added": 3,
           "removed": 4,
           "new_listings": 3,
-          "price_changes": 0,
+          "price_changes": 1,
           "crosscheck": "passed",
           "ok": true,
           "error": null
@@ -5352,7 +5352,7 @@
   ],
   "recent": [
     {
-      "timestamp": "2026-12-13T10:40:53Z",
+      "timestamp": "2026-12-13T10:42:54Z",
       "date": "2026-12-13",
       "status": "warning",
       "message": "Skan zakończony, ale wykryto poważne anomalie w: wszystkie_pokoje — sprawdź pole 'alerts'",
@@ -5374,12 +5374,12 @@
           ]
         }
       ],
-      "duration_seconds": 36,
+      "duration_seconds": 39,
       "total_listings": 477,
       "added": 3,
       "removed": 5,
       "new_listings": 3,
-      "price_changes": 0,
+      "price_changes": 1,
       "profiles_scanned": 10,
       "errors": [],
       "profiles": {
@@ -5389,7 +5389,7 @@
           "added": 3,
           "removed": 4,
           "new_listings": 3,
-          "price_changes": 0,
+          "price_changes": 1,
           "crosscheck": "passed",
           "ok": true,
           "error": null
