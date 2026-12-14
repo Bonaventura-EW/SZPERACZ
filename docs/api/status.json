@@ -3,33 +3,33 @@
   "message": "Skan 10 profili zakończony pomyślnie",
   "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-14T02:18:22Z",
+    "timestamp": "2026-12-14T07:38:44Z",
     "duration_seconds": 39,
     "profiles_scanned": 10,
-    "total_listings": 472,
-    "added": 0,
-    "removed": 0,
-    "new_listings": 0,
+    "total_listings": 471,
+    "added": 1,
+    "removed": 2,
+    "new_listings": 1,
     "price_changes": 0,
     "errors": [],
     "http_impersonate": "chrome131",
     "http_impersonate_rotations": 0
   },
   "nextScan": {
-    "scheduled": "2026-12-14T07:00:00Z",
-    "in_seconds": 16897
+    "scheduled": "2026-12-15T07:00:00Z",
+    "in_seconds": 84075
   },
   "profiles": {
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 378,
-      "added": 0,
-      "removed": 0,
-      "new_listings": 0,
+      "count": 377,
+      "added": 1,
+      "removed": 2,
+      "new_listings": 1,
       "price_changes": 0,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=378, header=378",
-      "duration_seconds": 12.3,
+      "crosscheck_detail": "scraped=377, header=377",
+      "duration_seconds": 13.9,
       "ok": true,
       "error": null
     },
@@ -55,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -68,7 +68,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.6,
+      "duration_seconds": 1.2,
       "ok": true,
       "error": null
     },
@@ -94,7 +94,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=66, header=66",
-      "duration_seconds": 9.0,
+      "duration_seconds": 7.9,
       "ok": true,
       "error": null
     },
@@ -146,7 +146,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     }

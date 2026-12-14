@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 02:19:04",
+  "generated": "2026-12-14 07:39:27",
   "outflow": {
     "artymiuk": [
       {
@@ -1569,7 +1569,7 @@
         "date": "2026-10-06"
       },
       {
-        "count": 30,
+        "count": 29,
         "date": "2026-10-07"
       },
       {
@@ -1835,6 +1835,10 @@
       {
         "count": 16,
         "date": "2026-12-13"
+      },
+      {
+        "count": 2,
+        "date": "2026-12-14"
       }
     ]
   },
@@ -28028,15 +28032,15 @@
         "removed": 16
       },
       {
-        "added": 0,
-        "count": 378,
+        "added": 1,
+        "count": 377,
         "date": "2026-12-14",
-        "median_price": null,
+        "median_price": 1250,
         "promoted_count": 34,
         "promoted_percentage": 9.0,
-        "reactivated_count": 0,
-        "refreshed_count": 0,
-        "removed": 0
+        "reactivated_count": 1,
+        "refreshed_count": 4,
+        "removed": 2
       }
     ]
   }
