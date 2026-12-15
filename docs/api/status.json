@@ -3,8 +3,8 @@
   "message": "Skan 10 profili zakończony pomyślnie",
   "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-15T03:27:14Z",
-    "duration_seconds": 44,
+    "timestamp": "2026-12-15T07:43:03Z",
+    "duration_seconds": 37,
     "profiles_scanned": 10,
     "total_listings": 470,
     "added": 18,
@@ -16,8 +16,8 @@
     "http_impersonate_rotations": 0
   },
   "nextScan": {
-    "scheduled": "2026-12-15T07:00:00Z",
-    "in_seconds": 12765
+    "scheduled": "2026-12-16T07:00:00Z",
+    "in_seconds": 83816
   },
   "profiles": {
     "wszystkie_pokoje": {
@@ -29,7 +29,7 @@
       "price_changes": 6,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=376, header=376",
-      "duration_seconds": 15.3,
+      "duration_seconds": 11.3,
       "ok": true,
       "error": null
     },
@@ -42,7 +42,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -55,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=7, header=7",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -68,7 +68,7 @@
       "price_changes": 5,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=11, header=11",
-      "duration_seconds": 1.8,
+      "duration_seconds": 1.6,
       "ok": true,
       "error": null
     },
@@ -81,7 +81,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -94,7 +94,7 @@
       "price_changes": 1,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=67, header=67",
-      "duration_seconds": 10.1,
+      "duration_seconds": 8.1,
       "ok": true,
       "error": null
     },
@@ -107,7 +107,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -120,7 +120,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=1, header=1",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.1,
       "ok": true,
       "error": null
     },
@@ -133,7 +133,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -146,7 +146,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     }
