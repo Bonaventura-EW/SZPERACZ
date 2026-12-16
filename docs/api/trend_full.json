@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16 02:55:14",
+  "generated": "2026-12-16 07:44:18",
   "outflow": {
     "artymiuk": [
       {
@@ -1853,7 +1853,7 @@
         "date": "2026-12-15"
       },
       {
-        "count": 12,
+        "count": 13,
         "date": "2026-12-16"
       }
     ]
@@ -28269,14 +28269,14 @@
       },
       {
         "added": 11,
-        "count": 375,
+        "count": 374,
         "date": "2026-12-16",
         "median_price": 1100,
         "promoted_count": 29,
-        "promoted_percentage": 7.7,
+        "promoted_percentage": 7.8,
         "reactivated_count": 7,
         "refreshed_count": 0,
-        "removed": 12
+        "removed": 13
       }
     ]
   }
