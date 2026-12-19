@@ -3,33 +3,33 @@
   "message": "Skan 10 profili zakończony pomyślnie",
   "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-18T13:45:25Z",
-    "duration_seconds": 41,
+    "timestamp": "2026-12-19T07:37:05Z",
+    "duration_seconds": 40,
     "profiles_scanned": 10,
-    "total_listings": 442,
-    "added": 7,
-    "removed": 15,
-    "new_listings": 7,
-    "price_changes": 2,
+    "total_listings": 440,
+    "added": 3,
+    "removed": 4,
+    "new_listings": 3,
+    "price_changes": 0,
     "errors": [],
     "http_impersonate": "chrome131",
     "http_impersonate_rotations": 0
   },
   "nextScan": {
-    "scheduled": "2026-12-19T07:00:00Z",
-    "in_seconds": 62074
+    "scheduled": "2026-12-20T07:00:00Z",
+    "in_seconds": 84174
   },
   "profiles": {
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 355,
-      "added": 4,
-      "removed": 13,
-      "new_listings": 4,
-      "price_changes": 2,
+      "count": 353,
+      "added": 3,
+      "removed": 4,
+      "new_listings": 3,
+      "price_changes": 0,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=355, header=355",
-      "duration_seconds": 13.4,
+      "crosscheck_detail": "scraped=353, header=354",
+      "duration_seconds": 11.9,
       "ok": true,
       "error": null
     },
@@ -42,7 +42,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.4,
       "ok": true,
       "error": null
     },
@@ -55,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=6, header=6",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -68,7 +68,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=10, header=10",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.2,
       "ok": true,
       "error": null
     },
@@ -81,20 +81,20 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
     "mzuri": {
       "label": "mzuri",
       "count": 62,
-      "added": 3,
-      "removed": 2,
-      "new_listings": 3,
+      "added": 0,
+      "removed": 0,
+      "new_listings": 0,
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=62, header=62",
-      "duration_seconds": 10.6,
+      "duration_seconds": 9.5,
       "ok": true,
       "error": null
     },
@@ -133,7 +133,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=3, header=3",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -146,7 +146,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     }
