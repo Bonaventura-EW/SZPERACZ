@@ -3,13 +3,13 @@
   "message": "Skan 10 profili zakończony pomyślnie",
   "alerts": [],
   "lastScan": {
-    "timestamp": "2026-12-20T07:45:39Z",
-    "duration_seconds": 37,
+    "timestamp": "2026-12-20T13:10:14Z",
+    "duration_seconds": 35,
     "profiles_scanned": 10,
-    "total_listings": 438,
-    "added": 7,
-    "removed": 6,
-    "new_listings": 7,
+    "total_listings": 436,
+    "added": 9,
+    "removed": 10,
+    "new_listings": 9,
     "price_changes": 2,
     "errors": [],
     "http_impersonate": "chrome131",
@@ -17,19 +17,19 @@
   },
   "nextScan": {
     "scheduled": "2026-12-21T07:00:00Z",
-    "in_seconds": 83660
+    "in_seconds": 64185
   },
   "profiles": {
     "wszystkie_pokoje": {
       "label": "Wszystkie pokoje w Lublinie",
-      "count": 351,
-      "added": 7,
-      "removed": 6,
-      "new_listings": 7,
+      "count": 349,
+      "added": 9,
+      "removed": 10,
+      "new_listings": 9,
       "price_changes": 2,
       "crosscheck": "passed",
-      "crosscheck_detail": "scraped=351, header=351",
-      "duration_seconds": 11.5,
+      "crosscheck_detail": "scraped=349, header=349",
+      "duration_seconds": 11.6,
       "ok": true,
       "error": null
     },
@@ -55,7 +55,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=6, header=6",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -68,7 +68,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=10, header=10",
-      "duration_seconds": 0.4,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -94,7 +94,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=61, header=61",
-      "duration_seconds": 9.4,
+      "duration_seconds": 8.7,
       "ok": true,
       "error": null
     },
@@ -107,7 +107,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=2, header=2",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -133,7 +133,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=4, header=4",
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     },
@@ -146,7 +146,7 @@
       "price_changes": 0,
       "crosscheck": "passed",
       "crosscheck_detail": "scraped=0, header=0",
-      "duration_seconds": 0.1,
+      "duration_seconds": 0.3,
       "ok": true,
       "error": null
     }
