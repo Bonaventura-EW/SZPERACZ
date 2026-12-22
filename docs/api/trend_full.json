@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21 16:47:53",
+  "generated": "2026-12-22 07:45:44",
   "outflow": {
     "artymiuk": [
       {
@@ -1829,7 +1829,7 @@
         "date": "2026-12-06"
       },
       {
-        "count": 9,
+        "count": 8,
         "date": "2026-12-07"
       },
       {
@@ -1861,7 +1861,7 @@
         "date": "2026-12-14"
       },
       {
-        "count": 14,
+        "count": 13,
         "date": "2026-12-15"
       },
       {
@@ -1881,12 +1881,16 @@
         "date": "2026-12-19"
       },
       {
-        "count": 9,
+        "count": 8,
         "date": "2026-12-20"
       },
       {
         "count": 12,
         "date": "2026-12-21"
+      },
+      {
+        "count": 4,
+        "date": "2026-12-22"
       }
     ]
   },
@@ -4086,8 +4090,8 @@
         "count": 12,
         "date": "2026-09-22",
         "median_price": null,
-        "promoted_count": 10,
-        "promoted_percentage": 83.3,
+        "promoted_count": 9,
+        "promoted_percentage": 75.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 1
@@ -5064,6 +5068,17 @@
         "added": 0,
         "count": 10,
         "date": "2026-12-21",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 10,
+        "date": "2026-12-22",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
@@ -8229,6 +8244,17 @@
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 0,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "mat": [
@@ -9727,6 +9753,17 @@
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 0,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "myrent": [
@@ -10307,8 +10344,8 @@
         "count": 4,
         "date": "2026-09-22",
         "median_price": null,
-        "promoted_count": 1,
-        "promoted_percentage": 25.0,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
@@ -11285,6 +11322,17 @@
         "added": 0,
         "count": 4,
         "date": "2026-12-21",
+        "median_price": null,
+        "promoted_count": 1,
+        "promoted_percentage": 25.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 4,
+        "date": "2026-12-22",
         "median_price": null,
         "promoted_count": 1,
         "promoted_percentage": 25.0,
@@ -13418,15 +13466,15 @@
         "removed": 1
       },
       {
-        "added": 2,
+        "added": 1,
         "count": 81,
         "date": "2026-09-22",
-        "median_price": 3410,
-        "promoted_count": 79,
-        "promoted_percentage": 97.5,
+        "median_price": 2730,
+        "promoted_count": 3,
+        "promoted_percentage": 3.7,
         "reactivated_count": 1,
         "refreshed_count": 0,
-        "removed": 3
+        "removed": 2
       },
       {
         "added": 4,
@@ -14406,6 +14454,17 @@
         "reactivated_count": 1,
         "refreshed_count": 2,
         "removed": 3
+      },
+      {
+        "added": 0,
+        "count": 60,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "pokojewlublinie": [
@@ -16577,10 +16636,10 @@
         "removed": 0
       },
       {
-        "added": 1,
+        "added": 0,
         "count": 8,
         "date": "2026-09-22",
-        "median_price": 850,
+        "median_price": null,
         "promoted_count": 5,
         "promoted_percentage": 62.5,
         "reactivated_count": 1,
@@ -17564,6 +17623,17 @@
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 1,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 3,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
         "removed": 0
       }
     ],
@@ -19740,8 +19810,8 @@
         "count": 48,
         "date": "2026-09-22",
         "median_price": null,
-        "promoted_count": 48,
-        "promoted_percentage": 100.0,
+        "promoted_count": 6,
+        "promoted_percentage": 12.5,
         "reactivated_count": 0,
         "refreshed_count": 12,
         "removed": 0
@@ -20718,6 +20788,17 @@
         "added": 0,
         "count": 6,
         "date": "2026-12-21",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 6,
+        "date": "2026-12-22",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
@@ -22408,6 +22489,17 @@
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 1,
+        "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 1,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
         "removed": 0
       }
     ],
@@ -24562,8 +24654,8 @@
         "count": 7,
         "date": "2026-09-22",
         "median_price": null,
-        "promoted_count": 4,
-        "promoted_percentage": 57.1,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 1,
         "removed": 0
@@ -25546,6 +25638,17 @@
         "reactivated_count": 0,
         "refreshed_count": 0,
         "removed": 0
+      },
+      {
+        "added": 0,
+        "count": 2,
+        "date": "2026-12-22",
+        "median_price": null,
+        "promoted_count": 0,
+        "promoted_percentage": 0.0,
+        "reactivated_count": 0,
+        "refreshed_count": 0,
+        "removed": 0
       }
     ],
     "wszystkie_pokoje": [
@@ -25883,7 +25986,7 @@
         "added": 1,
         "count": 401,
         "date": "2026-03-25",
-        "median_price": 900,
+        "median_price": 800,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
@@ -27871,15 +27974,15 @@
         "removed": 26
       },
       {
-        "added": 30,
+        "added": 21,
         "count": 908,
         "date": "2026-09-22",
-        "median_price": 925,
-        "promoted_count": 82,
-        "promoted_percentage": 9.0,
+        "median_price": 900,
+        "promoted_count": 112,
+        "promoted_percentage": 12.3,
         "reactivated_count": 9,
         "refreshed_count": 73,
-        "removed": 22
+        "removed": 19
       },
       {
         "added": 28,
@@ -28857,8 +28960,19 @@
         "promoted_count": 23,
         "promoted_percentage": 6.6,
         "reactivated_count": 11,
-        "refreshed_count": 19,
+        "refreshed_count": 27,
         "removed": 13
+      },
+      {
+        "added": 4,
+        "count": 347,
+        "date": "2026-12-22",
+        "median_price": 900,
+        "promoted_count": 23,
+        "promoted_percentage": 6.6,
+        "reactivated_count": 3,
+        "refreshed_count": 1,
+        "removed": 4
       }
     ]
   }
