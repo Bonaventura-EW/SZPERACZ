@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23 07:43:17",
+  "generated": "2026-12-23 14:47:31",
   "outflow": {
     "artymiuk": [
       {
@@ -179,6 +179,10 @@
       {
         "count": 1,
         "date": "2026-11-30"
+      },
+      {
+        "count": 1,
+        "date": "2026-12-23"
       }
     ],
     "mzuri": [
@@ -745,6 +749,10 @@
       {
         "count": 3,
         "date": "2026-12-22"
+      },
+      {
+        "count": 4,
+        "date": "2026-12-23"
       }
     ],
     "pokojewlublinie": [
@@ -965,6 +973,10 @@
       {
         "count": 1,
         "date": "2026-12-16"
+      },
+      {
+        "count": 2,
+        "date": "2026-12-23"
       }
     ],
     "stylowe_pokoje_ania": [
@@ -1445,7 +1457,7 @@
         "date": "2026-08-29"
       },
       {
-        "count": 20,
+        "count": 19,
         "date": "2026-08-30"
       },
       {
@@ -1889,7 +1901,7 @@
         "date": "2026-12-19"
       },
       {
-        "count": 8,
+        "count": 7,
         "date": "2026-12-20"
       },
       {
@@ -1897,11 +1909,11 @@
         "date": "2026-12-21"
       },
       {
-        "count": 10,
+        "count": 9,
         "date": "2026-12-22"
       },
       {
-        "count": 7,
+        "count": 20,
         "date": "2026-12-23"
       }
     ]
@@ -11387,14 +11399,14 @@
       },
       {
         "added": 0,
-        "count": 4,
+        "count": 3,
         "date": "2026-12-23",
         "median_price": null,
         "promoted_count": 1,
-        "promoted_percentage": 25.0,
+        "promoted_percentage": 33.3,
         "reactivated_count": 0,
         "refreshed_count": 0,
-        "removed": 0
+        "removed": 1
       }
     ],
     "mzuri": [
@@ -14523,15 +14535,15 @@
         "removed": 3
       },
       {
-        "added": 0,
-        "count": 61,
+        "added": 1,
+        "count": 58,
         "date": "2026-12-23",
-        "median_price": null,
+        "median_price": 2500,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
-        "refreshed_count": 0,
-        "removed": 0
+        "refreshed_count": 2,
+        "removed": 4
       }
     ],
     "pokojewlublinie": [
@@ -20886,14 +20898,14 @@
       },
       {
         "added": 0,
-        "count": 6,
+        "count": 4,
         "date": "2026-12-23",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
-        "removed": 0
+        "removed": 2
       }
     ],
     "stylowe_pokoje_ania": [
@@ -22599,7 +22611,7 @@
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
-        "refreshed_count": 0,
+        "refreshed_count": 1,
         "removed": 0
       }
     ],
@@ -27840,7 +27852,7 @@
         "promoted_percentage": 12.2,
         "reactivated_count": 10,
         "refreshed_count": 68,
-        "removed": 20
+        "removed": 19
       },
       {
         "added": 34,
@@ -29086,15 +29098,15 @@
         "removed": 10
       },
       {
-        "added": 7,
-        "count": 348,
+        "added": 10,
+        "count": 338,
         "date": "2026-12-23",
-        "median_price": 1000,
-        "promoted_count": 23,
-        "promoted_percentage": 6.6,
-        "reactivated_count": 6,
-        "refreshed_count": 4,
-        "removed": 7
+        "median_price": 890,
+        "promoted_count": 22,
+        "promoted_percentage": 6.5,
+        "reactivated_count": 9,
+        "refreshed_count": 11,
+        "removed": 20
       }
     ]
   }
