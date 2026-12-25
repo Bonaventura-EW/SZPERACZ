@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25 07:32:38",
+  "generated": "2026-12-25 14:40:02",
   "outflow": {
     "artymiuk": [
       {
@@ -811,6 +811,10 @@
       {
         "count": 1,
         "date": "2026-12-23"
+      },
+      {
+        "count": 1,
+        "date": "2026-12-25"
       }
     ],
     "poqui": [
@@ -1007,6 +1011,10 @@
       {
         "count": 1,
         "date": "2026-12-15"
+      },
+      {
+        "count": 1,
+        "date": "2026-12-25"
       }
     ],
     "villahome": [
@@ -1921,7 +1929,7 @@
         "date": "2026-12-24"
       },
       {
-        "count": 7,
+        "count": 14,
         "date": "2026-12-25"
       }
     ]
@@ -5148,7 +5156,7 @@
         "promoted_count": 1,
         "promoted_percentage": 9.1,
         "reactivated_count": 0,
-        "refreshed_count": 0,
+        "refreshed_count": 1,
         "removed": 0
       }
     ],
@@ -14660,7 +14668,7 @@
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
-        "refreshed_count": 0,
+        "refreshed_count": 2,
         "removed": 0
       }
     ],
@@ -17857,14 +17865,14 @@
       },
       {
         "added": 0,
-        "count": 2,
+        "count": 1,
         "date": "2026-12-25",
         "median_price": null,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
         "reactivated_count": 0,
         "refreshed_count": 0,
-        "removed": 0
+        "removed": 1
       }
     ],
     "poqui": [
@@ -22789,14 +22797,14 @@
       },
       {
         "added": 0,
-        "count": 1,
+        "count": 0,
         "date": "2026-12-25",
         "median_price": null,
         "promoted_count": 0,
-        "promoted_percentage": 0.0,
+        "promoted_percentage": 0,
         "reactivated_count": 0,
         "refreshed_count": 0,
-        "removed": 0
+        "removed": 1
       }
     ],
     "villahome": [
@@ -29326,15 +29334,15 @@
         "removed": 6
       },
       {
-        "added": 1,
-        "count": 329,
+        "added": 2,
+        "count": 323,
         "date": "2026-12-25",
-        "median_price": 1300,
-        "promoted_count": 21,
-        "promoted_percentage": 6.4,
+        "median_price": 775,
+        "promoted_count": 20,
+        "promoted_percentage": 6.2,
         "reactivated_count": 1,
-        "refreshed_count": 0,
-        "removed": 7
+        "refreshed_count": 7,
+        "removed": 14
       }
     ]
   }
