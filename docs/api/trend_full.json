@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31 07:40:42",
+  "generated": "2026-12-31 15:13:41",
   "outflow": {
     "artymiuk": [
       {
@@ -767,8 +767,12 @@
         "date": "2026-12-29"
       },
       {
-        "count": 3,
+        "count": 2,
         "date": "2026-12-30"
+      },
+      {
+        "count": 6,
+        "date": "2026-12-31"
       }
     ],
     "pokojewlublinie": [
@@ -1945,7 +1949,7 @@
         "date": "2026-12-24"
       },
       {
-        "count": 12,
+        "count": 11,
         "date": "2026-12-25"
       },
       {
@@ -1969,7 +1973,7 @@
         "date": "2026-12-30"
       },
       {
-        "count": 11,
+        "count": 23,
         "date": "2026-12-31"
       }
     ]
@@ -15031,15 +15035,15 @@
         "removed": 3
       },
       {
-        "added": 0,
-        "count": 59,
+        "added": 4,
+        "count": 57,
         "date": "2026-12-31",
-        "median_price": null,
+        "median_price": 1015,
         "promoted_count": 0,
         "promoted_percentage": 0.0,
-        "reactivated_count": 0,
-        "refreshed_count": 0,
-        "removed": 0
+        "reactivated_count": 1,
+        "refreshed_count": 2,
+        "removed": 6
       }
     ],
     "pokojewlublinie": [
@@ -30034,15 +30038,15 @@
         "removed": 18
       },
       {
-        "added": 3,
-        "count": 309,
+        "added": 5,
+        "count": 299,
         "date": "2026-12-31",
-        "median_price": 950,
+        "median_price": 1015,
         "promoted_count": 23,
-        "promoted_percentage": 7.4,
-        "reactivated_count": 1,
-        "refreshed_count": 0,
-        "removed": 11
+        "promoted_percentage": 7.7,
+        "reactivated_count": 2,
+        "refreshed_count": 6,
+        "removed": 23
       }
     ]
   }
